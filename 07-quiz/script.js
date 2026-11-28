@@ -43,23 +43,20 @@ let questionEl = document.querySelector("#question");
 
 function checkAnswer(selectedOption) {
   if (selectedOption === questions[currentQuestion].right) {
-    score++;
+    score += 1;
     resultEl.textContent = "Правильно!";
   } else {
     resultEl.textContent = "Неправильно!";
   }
 
-  scoreEl.textContent = `Рахунок: ${score}`;
+  scoreEl.textContent = "Рахунок: " + score;
 
-  currentQuestion++;
+  currentQuestion += 1;
 
   if (currentQuestion < questions.length) {
     showQuestion();
   } else {
     questionEl.textContent = "Вікторину завершено!";
-    document.querySelector("#option1").disabled = true;
-    document.querySelector("#option2").disabled = true;
-    document.querySelector("#option3").disabled = true;
   }
 }
 
