@@ -128,6 +128,7 @@ let answer3 = document.querySelector("#answers button:nth-child(3)");
 let schoolButton = document.querySelector('[data-category="school"]');
 let left4DeadButton = document.querySelector('[data-category="left4dead"]');
 let resultEl = document.querySelector("#result");
+let scoreEl = document.querySelector("#score");
 let nextButton = document.querySelector("#next-button");
 let finalResultEl = document.querySelector("#final-result");
 let restartButton = document.querySelector("#restart-button");
@@ -147,6 +148,7 @@ function startQuiz(category) {
 
   currentQuestion = 0;
   score = 0;
+  scoreEl.textContent = "Рахунок: " + score;
 
   categoryScreen.hidden = true;
   endScreen.hidden = true;
@@ -177,9 +179,9 @@ function showQuestion() {
   answer3.classList.remove("correct", "incorrect");
 }
 
-function selectAnswer(selectedIndex) {
+function selectAnswer(selectedNumber) {
   let question = questions[currentQuestion];
-  let isCorrect = selectedIndex === question.right;
+  let isCorrect = selectedNumber === question.right;
 
   if (question.right === 1) {
     answer1.classList.add("correct");
@@ -190,9 +192,9 @@ function selectAnswer(selectedIndex) {
   }
 
   if (!isCorrect) {
-    if (selectedIndex === 1) {
+    if (selectedNumber === 1) {
       answer1.classList.add("incorrect");
-    } else if (selectedIndex === 2) {
+    } else if (selectedNumber === 2) {
       answer2.classList.add("incorrect");
     } else {
       answer3.classList.add("incorrect");
@@ -202,6 +204,7 @@ function selectAnswer(selectedIndex) {
 
   if (isCorrect) {
     score += 1;
+    scoreEl.textContent = "Рахунок: " + score;
     resultEl.textContent = "Правильно!";
   } else {
     resultEl.textContent =
@@ -219,14 +222,14 @@ function selectAnswer(selectedIndex) {
 function showNextQuestion() {
   currentQuestion += 1;
 
-  if (currentQuestion < questions.length) {
-    showQuestion();
+  if (currentQuestion === questions.length) {
+    questionScreen.hidden = true;
+    endScreen.hidden = false;
+    finalResultEl.textContent = "Кінець! " + score + " з " + questions.length;
     return;
   }
 
-  questionScreen.hidden = true;
-  endScreen.hidden = false;
-  finalResultEl.textContent = "Кінець! " + score + " з " + questions.length;
+  showQuestion();
 }
 
 function returnToCategories() {
