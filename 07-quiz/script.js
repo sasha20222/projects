@@ -6,14 +6,14 @@ let questions = [
     a: "Чингісхан",
     b: "Цінь",
     c: "Шін",
-    right: 2,
+    right: 1,
   },
   {
     text: "Яка столиця Франції?",
     a: "Берлін",
     b: "Париж",
     c: "Мадрид",
-    right: 2,
+    right: 1,
   },
   {
     text: "Яка планета найбільша в Сонячній системі?",
@@ -34,42 +34,58 @@ let questions = [
     a: "Київ",
     b: "Львів",
     c: "Одеса",
-    right: 1,
+    right: 0,
   },
 ];
 let currentQuestion = 0;
 let score = 0;
 let questionEl = document.querySelector("#question");
+
 function checkAnswer(selectedOption) {
   if (selectedOption === questions[currentQuestion].right) {
-    score += 1;
-    scoreEl.textContent = `Рахунок: ${score}`;
+    score++;
     resultEl.textContent = "Правильно!";
   } else {
     resultEl.textContent = "Неправильно!";
   }
-}
-function pickA(answer) {
-  currentQuestion += 1;
-  checkAnswer(answer);
-  showQuestion();
-}
-function pickB(answer) {
-  currentQuestion += 1;
-  checkAnswer(answer);
-  showQuestion();
-}
-function pickC(answer) {
-  currentQuestion += 1;
-  checkAnswer(answer);
-  showQuestion();
+
+  scoreEl.textContent = `Рахунок: ${score}`;
+
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    questionEl.textContent = "Вікторину завершено!";
+    document.querySelector("#option1").disabled = true;
+    document.querySelector("#option2").disabled = true;
+    document.querySelector("#option3").disabled = true;
+  }
 }
 
 function showQuestion() {
-  questionEl.textContent = questions[currentQuestion].text;
-  document.querySelector("#option1").textContent = questions[currentQuestion].a;
-  document.querySelector("#option2").textContent = questions[currentQuestion].b;
-  document.querySelector("#option3").textContent = questions[currentQuestion].c;
+  let question = questions[currentQuestion];
+
+  questionEl.textContent = question.text;
+  document.querySelector("#option1").textContent = question.a;
+  document.querySelector("#option2").textContent = question.b;
+  document.querySelector("#option3").textContent = question.c;
 }
+
+function pickA() {
+  checkAnswer(0);
+}
+
+function pickB() {
+  checkAnswer(1);
+}
+
+function pickC() {
+  checkAnswer(2);
+}
+
+document.querySelector("#option1").addEventListener("click", pickA);
+document.querySelector("#option2").addEventListener("click", pickB);
+document.querySelector("#option3").addEventListener("click", pickC);
 
 showQuestion();
