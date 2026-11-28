@@ -56,7 +56,7 @@ function checkAnswer(selectedOption) {
   if (currentQuestion < questions.length) {
     showQuestion();
   } else {
-    questionEl.textContent = "Вікторину завершено!";
+    questionEl.textContent = "Кінець! " + score + " з " + questions.length;
   }
 }
 
