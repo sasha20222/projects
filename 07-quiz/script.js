@@ -1,17 +1,19 @@
+let resultEl = document.querySelector("#result");
+let scoreEl = document.querySelector("#score");
 let questions = [
   {
     text: "Як звали першу династію Китаю?",
     a: "Чингісхан",
     b: "Цінь",
     c: "Шін",
-    right: 1,
+    right: 2,
   },
   {
     text: "Яка столиця Франції?",
     a: "Берлін",
     b: "Париж",
     c: "Мадрид",
-    right: 1,
+    right: 2,
   },
   {
     text: "Яка планета найбільша в Сонячній системі?",
@@ -25,19 +27,34 @@ let questions = [
     a: "5",
     b: "6",
     c: "7",
-    right: 1,
+    right: 2,
   },
   {
     text: "Яка столиця України?",
     a: "Київ",
     b: "Львів",
     c: "Одеса",
-    right: 0,
+    right: 1,
   },
 ];
 let currentQuestion = 0;
 let score = 0;
 let questionEl = document.querySelector("#question");
+function checkAnswer(selectedOption) {
+  if (selectedOption === questions[currentQuestion].right) {
+    score += 1;
+    scoreEl.textContent = `Рахунок: ${score}`;
+    resultEl.textContent = "Правильно!";
+  } else {
+    resultEl.textContent = "Неправильно!";
+  }
+}
+function pick(answer) {
+  checkAnswer(answer);
+  document.querySelector("#option1").disabled = true;
+  document.querySelector("#option2").disabled = true;
+  document.querySelector("#option3").disabled = true;
+}
 function showQuestion() {
   questionEl.textContent = questions[currentQuestion].text;
   document.querySelector("#option1").textContent = questions[currentQuestion].a;
@@ -45,8 +62,4 @@ function showQuestion() {
   document.querySelector("#option3").textContent = questions[currentQuestion].c;
 }
 
-document.querySelector("#next").addEventListener("click", nextQuestion);
-function nextQuestion() {
-  currentQuestion += 1;
-  showQuestion();
-}
+showQuestion();
