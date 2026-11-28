@@ -49,12 +49,16 @@ function checkAnswer(selectedOption) {
     resultEl.textContent = "Неправильно!";
   }
 }
-function pick(answer) {
+function pickA(answer) {
   checkAnswer(answer);
-  document.querySelector("#option1").disabled = true;
-  document.querySelector("#option2").disabled = true;
-  document.querySelector("#option3").disabled = true;
 }
+function pickB(answer) {
+  checkAnswer(answer);
+}
+function pickC(answer) {
+  checkAnswer(answer);
+}
+
 function showQuestion() {
   questionEl.textContent = questions[currentQuestion].text;
   document.querySelector("#option1").textContent = questions[currentQuestion].a;
