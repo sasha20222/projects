@@ -50,12 +50,15 @@ function checkAnswer(selectedOption) {
   }
 }
 function pickA(answer) {
+  currentQuestion += 1;
   checkAnswer(answer);
 }
 function pickB(answer) {
+  currentQuestion += 1;
   checkAnswer(answer);
 }
 function pickC(answer) {
+  currentQuestion += 1;
   checkAnswer(answer);
 }
 
