@@ -88,18 +88,17 @@ button:hover:not(:disabled) {
   background: #fde9e9;
 }
 
-.answer-button:disabled {
-  color: inherit;
-  cursor: default;
-}
-
 #next-button,
 #restart-button {
   width: 100%;
 }
 
+.hidden {
+  display: none;
+}
+
 [hidden] {
-  display: none !important;
+  display: none;
 }
 
 @media (max-width: 480px) {
