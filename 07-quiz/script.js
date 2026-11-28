@@ -56,6 +56,7 @@ function checkAnswer(selectedOption) {
   if (currentQuestion < questions.length) {
     showQuestion();
   } else {
+    document.querySelector("#answers").classList.add("hidden");
     questionEl.textContent = "Кінець! " + score + " з " + questions.length;
   }
 }
