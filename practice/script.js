@@ -5,7 +5,7 @@ function click() {
   clicks++;
   clicksDisplay.textContent = `Кліків: ${clicks}`;
   if (clicks >= 10) {
-    plus.classList.add("gold");
+    clicksDisplay.classList.add("gold");
   }
 }
 plus.addEventListener("click", click);
