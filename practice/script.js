@@ -3,7 +3,7 @@ let clicksDisplay = document.querySelector("#clicks");
 let clicks = 0;
 function click() {
   clicks++;
-  clicksDisplay.textContent = `Кліків: ${clicks}`;
+  clicksDisplay.textContent = "Кліків: " + clicks;
   if (clicks >= 10) {
     clicksDisplay.classList.add("gold");
   }
