@@ -1,6 +1,6 @@
 let hp = 100;
-let hitButton = document.getElementById("hit");
-let hpDisplay = document.getElementById("hp");
+let hitButton = document.querySelector("#hit");
+let hpDisplay = document.querySelector("#hp");
 function hit() {
   hp -= 10;
   hpDisplay.textContent = "HP: " + hp;
