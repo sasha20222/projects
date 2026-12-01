@@ -1,0 +1,11 @@
+#plus {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+.gold {
+  color: #ffd700;
+  background-color: #000;
+}
