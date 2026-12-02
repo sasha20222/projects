@@ -47,3 +47,4 @@ function next() {
   current += 1;
   show();
 }
+nextButton.addEventListener("click", next);
