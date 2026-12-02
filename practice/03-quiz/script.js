@@ -1,6 +1,8 @@
 let questionElement = document.querySelector("#question");
 let scoreElement = document.querySelector("#score");
-let buttons = document.querySelectorAll(".answers button");
+let buttonA = document.querySelector(".answers button:nth-child(1)");
+let buttonB = document.querySelector(".answers button:nth-child(2)");
+let buttonC = document.querySelector(".answers button:nth-child(3)");
 
 let questions = [
   {
@@ -150,32 +152,45 @@ let score = 0;
 
 function show() {
   if (current >= questions.length) {
-    questionElement.textContent = `Квіз завершено! Твій результат: ${score} з ${questions.length}.`;
+    questionElement.textContent = "Квіз завершено! Твій результат: " + score + " з " + questions.length + ".";
     return;
   }
 
   let question = questions[current];
   questionElement.textContent = question.text;
-  buttons[0].textContent = question.a;
-  buttons[1].textContent = question.b;
-  buttons[2].textContent = question.c;
+  buttonA.textContent = question.a;
+  buttonB.textContent = question.b;
+  buttonC.textContent = question.c;
 }
 
-buttons.forEach((button, index) => {
-  button.addEventListener("click", () => {
-    if (current >= questions.length) {
-      return;
-    }
+function checkAnswer(answer) {
+  if (current >= questions.length) {
+    return;
+  }
 
-    let answer = ["a", "b", "c"][index];
-    if (answer === questions[current].right) {
-      score += 1;
-      scoreElement.textContent = `Рахунок: ${score}`;
-    }
+  if (answer === questions[current].right) {
+    score += 1;
+    scoreElement.textContent = "Рахунок: " + score;
+  }
 
-    current += 1;
-    show();
-  });
-});
+  current += 1;
+  show();
+}
+
+function answerA() {
+  checkAnswer("a");
+}
+
+function answerB() {
+  checkAnswer("b");
+}
+
+function answerC() {
+  checkAnswer("c");
+}
+
+buttonA.addEventListener("click", answerA);
+buttonB.addEventListener("click", answerB);
+buttonC.addEventListener("click", answerC);
 
 show();
