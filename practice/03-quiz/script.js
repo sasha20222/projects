@@ -33,3 +33,11 @@ let questions = [
     right: 1,
   },
 ];
+function show() {
+  let question = questions[currentQuestion];
+
+  questionss.textContent = question.text;
+  document.querySelector("#answer-a").textContent = question.a;
+  document.querySelector("#answer-b").textContent = question.b;
+  document.querySelector("#answer-c").textContent = question.c;
+}
