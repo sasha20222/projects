@@ -6,6 +6,7 @@ let nextButton = document.querySelector("#next");
 let current = 0;
 let scoreEl = document.querySelector("#score");
 let score = 0;
+let resultEl = document.querySelector("#result");
 let questions = [
   {
     text: "What is the capital of France?",
@@ -68,3 +69,10 @@ function pickC() {
   checkAnswer(3);
 }
 answersC.addEventListener("click", pickC);
+function result() {
+  if (current === right) {
+    resultEl.textContent = "Правильно!";
+  } else {
+    resultEl.textContent = "Неправильно!";
+  }
+}
