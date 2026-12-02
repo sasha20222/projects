@@ -2,6 +2,7 @@ let answersA = document.querySelector("#answer-a");
 let answersB = document.querySelector("#answer-b");
 let answersC = document.querySelector("#answer-c");
 let questionss = document.querySelector("#question");
+let nextButton = document.querySelector("#next");
 let current = 0;
 let questions = [
   {
@@ -42,3 +43,7 @@ function show() {
   answersC.textContent = question.c;
 }
 show();
+function next() {
+  current++;
+  show();
+}
