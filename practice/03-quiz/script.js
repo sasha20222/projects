@@ -37,8 +37,8 @@ function show() {
   let question = questions[current];
 
   questionss.textContent = question.text;
-  document.querySelector("#answer-a").textContent = question.a;
-  document.querySelector("#answer-b").textContent = question.b;
-  document.querySelector("#answer-c").textContent = question.c;
+  answersA.textContent = question.a;
+  answersB.textContent = question.b;
+  answersC.textContent = question.c;
 }
 show();
