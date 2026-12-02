@@ -54,7 +54,10 @@ nextButton.addEventListener("click", next);
 function checkAnswer(choice) {
   if (choice === questions[current].right) {
     score += 1;
+    resultEl.textContent = "Правильно!";
     scoreEl.textContent = "Рахунок: " + score;
+  } else {
+    resultEl.textContent = "Неправильно!";
   }
 }
 function pickA() {
@@ -69,10 +72,3 @@ function pickC() {
   checkAnswer(3);
 }
 answersC.addEventListener("click", pickC);
-function result() {
-  if (current === right) {
-    resultEl.textContent = "Правильно!";
-  } else {
-    resultEl.textContent = "Неправильно!";
-  }
-}
