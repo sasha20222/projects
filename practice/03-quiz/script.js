@@ -56,3 +56,15 @@ function checkAnswer(choice) {
     scoreEl.textContent = "Рахунок: " + score;
   }
 }
+function pickA() {
+  checkAnswer(1);
+}
+answersA.addEventListener("click", pickA);
+function pickB() {
+  checkAnswer(2);
+}
+answersB.addEventListener("click", pickB);
+function pickC() {
+  checkAnswer(3);
+}
+answersC.addEventListener("click", pickC);
