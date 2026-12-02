@@ -4,6 +4,8 @@ let answersC = document.querySelector("#answer-c");
 let questionss = document.querySelector("#question");
 let nextButton = document.querySelector("#next");
 let current = 0;
+let scoreEl = document.querySelector("#score");
+let score = 0;
 let questions = [
   {
     text: "What is the capital of France?",
@@ -48,3 +50,9 @@ function next() {
   show();
 }
 nextButton.addEventListener("click", next);
+function checkAnswer(choice) {
+  if (choice === questions[current].right) {
+    score += 1;
+    scoreEl.textContent = "Рахунок: " + score;
+  }
+}
