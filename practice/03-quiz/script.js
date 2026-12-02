@@ -44,6 +44,6 @@ function show() {
 }
 show();
 function next() {
-  current++;
+  current += 1;
   show();
 }
