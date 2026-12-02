@@ -3,6 +3,7 @@ let scoreElement = document.querySelector("#score");
 let buttonA = document.querySelector("#answer-a");
 let buttonB = document.querySelector("#answer-b");
 let buttonC = document.querySelector("#answer-c");
+let nextButton = document.querySelector("#next");
 
 let questions = [
   {
@@ -172,6 +173,12 @@ function checkAnswer(answer) {
     score += 1;
     scoreElement.textContent = "Рахунок: " + score;
   }
+}
+
+function nextQuestion() {
+  if (current >= questions.length) {
+    return;
+  }
 
   current += 1;
   show();
@@ -192,5 +199,6 @@ function answerC() {
 buttonA.addEventListener("click", answerA);
 buttonB.addEventListener("click", answerB);
 buttonC.addEventListener("click", answerC);
+nextButton.addEventListener("click", nextQuestion);
 
 show();
