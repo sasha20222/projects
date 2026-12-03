@@ -58,7 +58,6 @@ function next() {
   } else {
     show();
   }
-  answers.classList.add("hidden");
 }
 nextButton.addEventListener("click", next);
 function checkAnswer(choice) {
@@ -69,6 +68,7 @@ function checkAnswer(choice) {
   } else {
     resultEl.textContent = "Неправильно!";
   }
+  answers.classList.add("hidden");
 }
 function pickA() {
   checkAnswer(1);
