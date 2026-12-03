@@ -84,3 +84,12 @@ function pickC() {
   checkAnswer(3);
 }
 answersC.addEventListener("click", pickC);
+function restart() {
+  current = 0;
+  score = 0;
+  scoreEl.textContent = "Рахунок: " + score;
+  nextButton.classList.remove("hidden");
+  againButton.classList.add("hidden");
+  show();
+}
+againButton.addEventListener("click", restart);
