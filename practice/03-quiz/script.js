@@ -48,7 +48,11 @@ function show() {
 show();
 function next() {
   current += 1;
-  show();
+  if (current >= questions.length) {
+    questionss.textContent = "Ви пройшли тест!" + " Ваш рахунок: " + score;
+  } else {
+    show();
+  }
 }
 nextButton.addEventListener("click", next);
 function checkAnswer(choice) {
