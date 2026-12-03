@@ -3,6 +3,7 @@ let answersB = document.querySelector("#answer-b");
 let answersC = document.querySelector("#answer-c");
 let questionss = document.querySelector("#question");
 let nextButton = document.querySelector("#next");
+let againButton = document.querySelector("#again");
 let current = 0;
 let scoreEl = document.querySelector("#score");
 let score = 0;
@@ -55,6 +56,7 @@ function next() {
     questionss.textContent = "Ви пройшли тест!" + " Ваш рахунок: " + score;
     answers.classList.add("hidden");
     nextButton.classList.add("hidden");
+    againButton.classList.remove("hidden");
   } else {
     show();
   }
