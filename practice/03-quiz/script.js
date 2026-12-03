@@ -53,7 +53,8 @@ show();
 function next() {
   current += 1;
   if (current >= questions.length) {
-    questionss.textContent = "Ви пройшли тест!" + " Ваш рахунок: " + score;
+    questionss.textContent =
+      "Ви пройшли тест!" + " Ваш рахунок: " + score + "з " + questions.length;
     answers.classList.add("hidden");
     nextButton.classList.add("hidden");
     againButton.classList.remove("hidden");
