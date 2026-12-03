@@ -7,6 +7,7 @@ let current = 0;
 let scoreEl = document.querySelector("#score");
 let score = 0;
 let resultEl = document.querySelector("#result");
+let answers = document.querySelectorAll(".answer");
 let questions = [
   {
     text: "What is the capital of France?",
@@ -50,6 +51,8 @@ function next() {
   current += 1;
   if (current >= questions.length) {
     questionss.textContent = "Ви пройшли тест!" + " Ваш рахунок: " + score;
+    answers.classList.add("hidden");
+    nextButton.classList.add("hidden");
   } else {
     show();
   }
