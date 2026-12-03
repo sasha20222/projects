@@ -45,6 +45,7 @@ function show() {
   answersA.textContent = question.a;
   answersB.textContent = question.b;
   answersC.textContent = question.c;
+  resultEl.textContent = "";
 }
 show();
 function next() {
