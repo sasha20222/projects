@@ -46,6 +46,7 @@ function show() {
   answersB.textContent = question.b;
   answersC.textContent = question.c;
   resultEl.textContent = "";
+  answers.classList.remove("hidden");
 }
 show();
 function next() {
@@ -57,6 +58,7 @@ function next() {
   } else {
     show();
   }
+  answers.classList.add("hidden");
 }
 nextButton.addEventListener("click", next);
 function checkAnswer(choice) {
