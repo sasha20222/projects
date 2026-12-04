@@ -7,6 +7,8 @@ let againButton = document.querySelector("#again");
 let current = 0;
 let scoreEl = document.querySelector("#score");
 let score = 0;
+let newaudio = new Audio("sounds/right.wav");
+let newaudio2 = new Audio("sounds/wrong.wav");
 let resultEl = document.querySelector("#result");
 let answers = document.querySelector(".answers");
 let questions = [
@@ -68,8 +70,10 @@ function checkAnswer(choice) {
     score += 1;
     resultEl.textContent = "Правильно!";
     scoreEl.textContent = "Рахунок: " + score;
+    newaudio.play();
   } else {
     resultEl.textContent = "Неправильно!";
+    newaudio2.play();
   }
   answers.classList.add("hidden");
 }
