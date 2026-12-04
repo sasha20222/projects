@@ -9,6 +9,7 @@ let scoreEl = document.querySelector("#score");
 let score = 0;
 let newaudio = new Audio("sounds/right.wav");
 let newaudio2 = new Audio("sounds/wrong.wav");
+let newaudio3 = new Audio("sounds/win.wav");
 let resultEl = document.querySelector("#result");
 let answers = document.querySelector(".answers");
 let questions = [
@@ -60,6 +61,7 @@ function next() {
     answers.classList.add("hidden");
     nextButton.classList.add("hidden");
     againButton.classList.remove("hidden");
+    newaudio3.play();
   } else {
     show();
   }
