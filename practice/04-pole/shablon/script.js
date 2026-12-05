@@ -1,13 +1,17 @@
 let button = document.querySelector("#submit");
 let result = document.querySelector("#result");
 let answer = document.querySelector("#answer");
+let right = new Audio("right.mp3");
+let wrong = new Audio("wrong.mp3");
 function checkAnswer() {
   let answerValue = answer.value;
   result.textContent = `you entered: ${answerValue}`;
   if (answerValue === "Київ") {
     result.textContent = `you entered: ${answerValue} - Correct!`;
+    right.play();
   } else {
     result.textContent = `you entered: ${answerValue} - Incorrect.`;
+    wrong.play();
   }
 }
 button.addEventListener("click", checkAnswer);
