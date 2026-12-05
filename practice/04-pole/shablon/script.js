@@ -5,9 +5,9 @@ function checkAnswer() {
   let answerValue = answer.value;
   result.textContent = `you entered: ${answerValue}`;
   if (answerValue === "Київ") {
-    result.textContent += " - Correct!";
+    result.textContent = `you entered: ${answerValue} - Correct!`;
   } else {
-    result.textContent += " - Incorrect.";
+    result.textContent = `you entered: ${answerValue} - Incorrect.`;
   }
 }
 button.addEventListener("click", checkAnswer);
