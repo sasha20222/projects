@@ -1,8 +1,8 @@
 let button = document.querySelector("#submit");
 let result = document.querySelector("#result");
 let answer = document.querySelector("#answer");
-let right = new Audio("right.mp3");
-let wrong = new Audio("wrong.mp3");
+let right = new Audio("sounds/right.wav");
+let wrong = new Audio("sounds/wrong.wav");
 function checkAnswer() {
   let answerValue = answer.value;
   result.textContent = `you entered: ${answerValue}`;
