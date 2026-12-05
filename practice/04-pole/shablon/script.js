@@ -3,6 +3,6 @@ let result = document.querySelector("#result");
 let answer = document.querySelector("#answer");
 function checkAnswer() {
   let answerValue = answer.value;
-  result.textContent = `Ти ввів: ${answerValue}`;
+  result.textContent = `you entered: ${answerValue}`;
 }
 button.addEventListener("click", checkAnswer);
