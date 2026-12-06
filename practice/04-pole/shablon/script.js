@@ -6,7 +6,7 @@ let wrong = new Audio("sounds/wrong.wav");
 function checkAnswer() {
   let answerValue = answer.value;
   result.textContent = `you entered: ${answerValue}`;
-  if (answerValue.trim().toLowerCase() === "київ") {
+  if (answerValue.toLowerCase() === "київ") {
     result.textContent = `you entered: ${answerValue} - Correct!`;
     right.play();
   } else {
