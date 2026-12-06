@@ -17,3 +17,15 @@ function show() {
   resultDisplay.textContent = "";
 }
 show();
+function checkAnswer() {
+  let answerValue = answer.value.trim().toLowerCase();
+  let correctAnswer = questions[curent].answer.toLowerCase();
+
+  if (answerValue === correctAnswer) {
+    score++;
+    scoreDisplay.textContent = `Score: ${score}`;
+    resultDisplay.textContent = `Correct answer is: ${questions[curent].answer}`;
+  } else {
+    resultDisplay.textContent = `Incorrect answer. Correct answer is: ${questions[curent].answer}`;
+  }
+}
