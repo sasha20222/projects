@@ -20,7 +20,10 @@ show();
 function checkAnswer() {
   let answerValue = answer.value.trim().toLowerCase();
   let correctAnswer = questions[current].answer.toLowerCase();
-
+  if (answerValue === "") {
+    resultDisplay.textContent = "Please enter an answer.";
+    return;
+  }
   if (answerValue === correctAnswer) {
     score++;
     scoreDisplay.textContent = `Score: ${score}`;
