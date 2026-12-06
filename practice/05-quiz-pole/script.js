@@ -29,3 +29,4 @@ function checkAnswer() {
     resultDisplay.textContent = `Incorrect answer. Correct answer is: ${questions[curent].answer}`;
   }
 }
+addEventListener("click", submitButton, checkAnswer);
