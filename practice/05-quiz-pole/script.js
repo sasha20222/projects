@@ -30,3 +30,12 @@ function checkAnswer() {
   }
 }
 submitButton.addEventListener("click", checkAnswer);
+function next() {
+  curent++;
+  if (curent >= questions.length) {
+    scoreDisplay.textContent = `Score: ' + score + ' out of ' + questions.length`;
+  } else {
+    show();
+  }
+}
+nextButton.addEventListener("click", next);
