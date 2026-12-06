@@ -9,7 +9,7 @@ let score = 0;
 let questions = [
   { text: "Який рік зараз?", answer: "2026" },
   { text: "Який місяць зараз?", answer: "грудень" },
-  { text2: "Який день тижня зараз?", answer: "неділя" },
+  { text: "Який день тижня зараз?", answer: "неділя" },
 ];
 function show() {
   question.textContent = questions[curent].text;
