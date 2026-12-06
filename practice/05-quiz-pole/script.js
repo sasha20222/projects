@@ -4,7 +4,7 @@ let submitButton = document.querySelector("#submit");
 let nextButton = document.querySelector("#next");
 let scoreDisplay = document.querySelector("#score");
 let resultDisplay = document.querySelector("#result");
-let curent = 0;
+let current = 0;
 let score = 0;
 let questions = [
   { text: "Який рік зараз?", answer: "2026" },
@@ -12,28 +12,28 @@ let questions = [
   { text: "Який день тижня зараз?", answer: "неділя" },
 ];
 function show() {
-  question.textContent = questions[curent].text;
+  question.textContent = questions[current].text;
   answer.value = "";
   resultDisplay.textContent = "";
 }
 show();
 function checkAnswer() {
   let answerValue = answer.value.trim().toLowerCase();
-  let correctAnswer = questions[curent].answer.toLowerCase();
+  let correctAnswer = questions[current].answer.toLowerCase();
 
   if (answerValue === correctAnswer) {
     score++;
     scoreDisplay.textContent = `Score: ${score}`;
-    resultDisplay.textContent = `Correct answer is: ${questions[curent].answer}`;
+    resultDisplay.textContent = `Correct answer is: ${questions[current].answer}`;
   } else {
-    resultDisplay.textContent = `Incorrect answer. Correct answer is: ${questions[curent].answer}`;
+    resultDisplay.textContent = `Incorrect answer. Correct answer is: ${questions[current].answer}`;
   }
 }
 submitButton.addEventListener("click", checkAnswer);
 function next() {
-  curent++;
-  if (curent >= questions.length) {
-    scoreDisplay.textContent = `Score: ' + score + ' out of ' + questions.length`;
+  current++;
+  if (current >= questions.length) {
+    scoreDisplay.textContent = `Score: ${score} out of ${questions.length}`;
   } else {
     show();
   }
