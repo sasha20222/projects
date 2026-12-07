@@ -11,10 +11,12 @@ let testChatButton = document.querySelector("#test-chat");
 function rightAnswer() {
   clearInterval(timerId);
   resultDisplay.textContent = "Правильна відповідь!";
+  addmessage("Гравець відповів правильно.");
 }
 function wrongAnswer() {
   clearInterval(timerId);
   resultDisplay.textContent = "Неправильна відповідь!";
+  addmessage("Гравець відповів неправильно.");
 }
 
 function tick() {
@@ -27,7 +29,8 @@ function tick() {
 }
 function startGame() {
   time = 10;
-
+  chatDisplay.textContent = "";
+  addmessage("Гра почалася! Відповідайте на запитання.");
   clearInterval(timerId);
   timers.textContent = `Час: ${time}`;
   resultDisplay.textContent = "";
