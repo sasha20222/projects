@@ -7,12 +7,16 @@ let answerAButton = document.querySelector("#a");
 let answerBButton = document.querySelector("#b");
 let questionDisplay = document.querySelector("#question");
 function rightAnswer() {
-  clearInterval(timerId);
-  resultDisplay.textContent = "Правильна відповідь!";
+  if (clickedButton === "a") {
+    clearInterval(timerId);
+    resultDisplay.textContent = "Правильна відповідь!";
+  }
 }
 function wrongAnswer() {
-  clearInterval(timerId);
-  resultDisplay.textContent = "Неправильна відповідь!";
+  if (clickedButton === "b") {
+    clearInterval(timerId);
+    resultDisplay.textContent = "Неправильна відповідь!";
+  }
 }
 function tick() {
   time -= 1;
