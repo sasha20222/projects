@@ -6,6 +6,8 @@ let timerId;
 let answerAButton = document.querySelector("#a");
 let answerBButton = document.querySelector("#b");
 let questionDisplay = document.querySelector("#question");
+let chatDisplay = document.querySelector("#chat");
+let testChatButton = document.querySelector("#test-chat");
 function rightAnswer() {
   clearInterval(timerId);
   resultDisplay.textContent = "Правильна відповідь!";
@@ -25,8 +27,7 @@ function tick() {
 }
 function startGame() {
   time = 10;
-  timers.textContent = `Час: ${time}`;
-  resultDisplay.textContent = "";
+
   clearInterval(timerId);
   timers.textContent = `Час: ${time}`;
   resultDisplay.textContent = "";
@@ -35,3 +36,14 @@ function startGame() {
 startButton.addEventListener("click", startGame);
 answerAButton.addEventListener("click", rightAnswer);
 answerBButton.addEventListener("click", wrongAnswer);
+function addmessage(text) {
+  let messageElement = document.createElement("p");
+  messageElement.textContent = text;
+  chatDisplay.appendChild(messageElement);
+}
+function testChat() {
+  addmessage("Привіт! Це тестове повідомлення.");
+  addmessage("Як справи?");
+  addmessage("Це ще одне повідомлення для перевірки чату.");
+}
+testChatButton.addEventListener("click", testChat);
