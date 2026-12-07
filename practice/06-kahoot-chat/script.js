@@ -39,7 +39,7 @@ answerBButton.addEventListener("click", wrongAnswer);
 function addmessage(text) {
   let messageElement = document.createElement("p");
   messageElement.textContent = text;
-  chatDisplay.appendChild(messageElement);
+  chatDisplay.append(text);
 }
 function testChat() {
   addmessage("Привіт! Це тестове повідомлення.");
