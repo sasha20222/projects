@@ -37,9 +37,9 @@ startButton.addEventListener("click", startGame);
 answerAButton.addEventListener("click", rightAnswer);
 answerBButton.addEventListener("click", wrongAnswer);
 function addmessage(text) {
-  let messageElement = document.createElement("p");
-  messageElement.textContent = text;
-  chatDisplay.append(messageElement);
+  let msg = document.createElement("p");
+  msg.textContent = text;
+  chatDisplay.append(msg);
 }
 function testChat() {
   addmessage("Привіт! Це тестове повідомлення.");
