@@ -8,6 +8,8 @@ let answerBButton = document.querySelector("#b");
 let questionDisplay = document.querySelector("#question");
 let chatDisplay = document.querySelector("#chat");
 let testChatButton = document.querySelector("#test-chat");
+let channelInput = document.querySelector("#channel");
+let connectButton = document.querySelector("#connect");
 function rightAnswer() {
   clearInterval(timerId);
   resultDisplay.textContent = "Правильна відповідь!";
@@ -50,3 +52,12 @@ function testChat() {
   addmessage("Це ще одне повідомлення для перевірки чату.");
 }
 testChatButton.addEventListener("click", testChat);
+function connectToTwitch() {
+  let channel = channelInput.value.trim().toLowerCase();
+  if (channel === "") {
+    addmessage("Будь ласка, введіть назву каналу.");
+    return;
+  }
+  addmessage(`Підключення до каналу: ${channel}`);
+}
+connectButton.addEventListener("click", connectToTwitch);
