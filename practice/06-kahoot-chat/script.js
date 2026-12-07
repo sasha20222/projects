@@ -27,6 +27,9 @@ function startGame() {
   time = 10;
   timers.textContent = `Час: ${time}`;
   resultDisplay.textContent = "";
+  clearInterval(timerId);
+  timers.textContent = `Час: ${time}`;
+  resultDisplay.textContent = "";
   timerId = setInterval(tick, 1000);
 }
 startButton.addEventListener("click", startGame);
