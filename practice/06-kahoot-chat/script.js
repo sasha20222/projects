@@ -46,4 +46,4 @@ function testChat() {
   addmessage("Як справи?");
   addmessage("Це ще одне повідомлення для перевірки чату.");
 }
-testbtn.addEventListener("click", testChat);
+testChatButton.addEventListener("click", testChat);
