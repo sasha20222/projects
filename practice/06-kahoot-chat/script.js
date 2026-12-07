@@ -3,6 +3,17 @@ let startButton = document.querySelector("#start");
 let resultDisplay = document.querySelector("#result");
 let time = 10;
 let timerId;
+let answerAButton = document.querySelector("#a");
+let answerBButton = document.querySelector("#b");
+let questionDisplay = document.querySelector("#question");
+function rightAnswer() {
+  clearInterval(timerId);
+  resultDisplay.textContent = "Правильна відповідь!";
+}
+function wrongAnswer() {
+  clearInterval(timerId);
+  resultDisplay.textContent = "Неправильна відповідь!";
+}
 function tick() {
   time -= 1;
   timers.textContent = `Час: ${time}`;
