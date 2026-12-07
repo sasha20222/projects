@@ -33,3 +33,5 @@ function startGame() {
   timerId = setInterval(tick, 1000);
 }
 startButton.addEventListener("click", startGame);
+answerAButton.addEventListener("click", rightAnswer);
+answerBButton.addEventListener("click", wrongAnswer);
