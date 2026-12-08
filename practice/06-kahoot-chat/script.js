@@ -27,7 +27,8 @@ function onmessage(event) {
   if (raw.includes("PRIVMSG")) {
     let parts = raw.split("PRIVMSG #" + currentchannel + " :");
     let text = parts[1];
-    addmessage(text);
+    let name = parts[0].split("!")[0].slice(1);
+    addmessage(`${name}: ${text}`);
   }
 }
 function rightAnswer() {
@@ -78,7 +79,9 @@ function connectToTwitch() {
     addmessage("Будь ласка, введіть назву каналу.");
     return;
   }
-
+  if (socket) {
+    socket.close();
+  }
   currentchannel = channel;
   socket = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
   socket.addEventListener("open", onopen);
