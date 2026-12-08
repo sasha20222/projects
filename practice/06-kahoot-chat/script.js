@@ -19,7 +19,16 @@ function onopen() {
   addmessage(`Підключено до каналу: ${currentchannel}`);
 }
 function onmessage(event) {
-  addmessage(event.data);
+  let raw = event.data;
+  if (raw.startsWith("PING")) {
+    socket.send("PONG :tmi.twitch.tv");
+    return;
+  }
+  if (raw.includes("PRIVMSG")) {
+    let parts = raw.split("PRIVMSG #" + currentchannel + " :");
+    let text = parts[1];
+    addmessage(text);
+  }
 }
 function rightAnswer() {
   clearInterval(timerId);
