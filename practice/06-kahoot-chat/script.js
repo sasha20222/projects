@@ -84,6 +84,9 @@ function onmessage(event) {
     let vote = text.toLowerCase();
     let name = parts[0].split("!")[0].slice(1);
     addmessage(`${name}: ${text}`);
+    if (current >= questions.length) {
+      return;
+    }
     if (vote === questions[current].keyA) {
       votesA++;
     } else if (vote === questions[current].keyB) {
@@ -152,6 +155,9 @@ function connectToTwitch() {
 }
 connectButton.addEventListener("click", connectToTwitch);
 function finishRound(choice) {
+  if (current >= questions.length) {
+    return;
+  }
   clearInterval(timerId);
   if (choice === questions[current].right) {
     playerScore += 1;
