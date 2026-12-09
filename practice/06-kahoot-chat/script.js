@@ -14,6 +14,10 @@ let socket;
 let channel = "";
 let currentchannel = "";
 let votesdisplay = document.querySelector("#votes");
+
+let answersAButton = document.querySelector("#answersA");
+let answersBButton = document.querySelector("#answersB");
+let answersCButton = document.querySelector("#answersC");
 let questions = [
   {
     question: "Чого я хочу?",
@@ -121,8 +125,9 @@ function startGame() {
   timerId = setInterval(tick, 1000);
 }
 startButton.addEventListener("click", startGame);
-answerAButton.addEventListener("click", rightAnswer);
-answerBButton.addEventListener("click", wrongAnswer);
+answersAButton.addEventListener("click", rightAnswer);
+answersBButton.addEventListener("click", wrongAnswer);
+answersCButton.addEventListener("click", wrongAnswer);
 function addmessage(text) {
   let msg = document.createElement("p");
   msg.textContent = text;
