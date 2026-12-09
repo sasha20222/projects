@@ -3,8 +3,6 @@ let startButton = document.querySelector("#start");
 let resultDisplay = document.querySelector("#result");
 let time = 10;
 let timerId;
-let answerAButton = document.querySelector("#a");
-let answerBButton = document.querySelector("#b");
 let questionDisplay = document.querySelector("#question");
 let chatDisplay = document.querySelector("#chat");
 let testChatButton = document.querySelector("#test-chat");
@@ -15,9 +13,9 @@ let channel = "";
 let currentchannel = "";
 let votesdisplay = document.querySelector("#votes");
 
-let answersAButton = document.querySelector("#answersA");
-let answersBButton = document.querySelector("#answersB");
-let answersCButton = document.querySelector("#answersC");
+let answerAButton = document.querySelector("#answerA");
+let answerBButton = document.querySelector("#answerB");
+let answerCButton = document.querySelector("#answerC");
 let questions = [
   {
     question: "Чого я хочу?",
