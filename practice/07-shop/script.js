@@ -34,7 +34,7 @@ function nextItem() {
   if (current >= itemsList.length) {
     current = 0;
   }
-  statusEl.textContent = "";
+  status.textContent = "";
   showItem();
 }
 buyButton.addEventListener("click", buy);
