@@ -19,3 +19,23 @@ function showItem() {
   status.textContent = `Статус: Готовий`;
 }
 showItem();
+function buy() {
+  let item = itemsList[current];
+  if (coins >= item.price) {
+    coins -= item.price;
+    coinss.textContent = `Монети: ${coins}`;
+    status.textContent = `Статус: Куплено ${item.name}`;
+  } else {
+    status.textContent = `Статус: Недостатньо монет`;
+  }
+}
+function nextItem() {
+  current += 1;
+  if (current >= itemsList.length) {
+    current = 0;
+  }
+  status.textContent = "";
+  showItem();
+}
+addEventListener("click", buyButton, buy);
+addEventListener("click", nextButton, nextItem);
