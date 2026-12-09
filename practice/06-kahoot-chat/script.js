@@ -51,6 +51,26 @@ let questions = [
     optC: "інскриптшн",
     right: 1,
   },
+  {
+    question: "Яка у мене машина в етс2?",
+    keyA: "a",
+    keyB: "b",
+    keyC: "c",
+    optA: "Volvo",
+    optB: "Scania",
+    optC: "MAN",
+    right: 2,
+  },
+  {
+    question: "99+6*7",
+    keyA: "a",
+    keyB: "b",
+    keyC: "c",
+    optA: "141",
+    optB: "143",
+    optC: "145",
+    right: 2,
+  },
 ];
 let current = 0;
 let votesA = 0;
@@ -144,13 +164,11 @@ function connectToTwitch() {
     socket.close();
   }
   currentchannel = channel;
+  chatDisplay.textContent = "";
   socket = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
   socket.addEventListener("open", onopen);
   socket.addEventListener("message", onmessage);
-  if (channel === "") {
-    addmessage("Будь ласка, введіть назву каналу.");
-    return;
-  }
+
   addmessage(`Підключення до каналу: ${channel}`);
 }
 connectButton.addEventListener("click", connectToTwitch);
