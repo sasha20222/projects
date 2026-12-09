@@ -94,21 +94,6 @@ function onmessage(event) {
     votesDisplay.textContent = `Чат: ${votesA} — ${votesB}`;
   }
 }
-function tickA() {
-  clearInterval(timerId);
-  resultDisplay.textContent = "Правильна відповідь!";
-  addmessage("Гравець відповів правильно.");
-}
-function tickB() {
-  clearInterval(timerId);
-  resultDisplay.textContent = "Неправильна відповідь!";
-  addmessage("Гравець відповів неправильно.");
-}
-function tickC() {
-  clearInterval(timerId);
-  resultDisplay.textContent = "Неправильна відповідь!";
-  addmessage("Гравець відповів неправильно.");
-}
 
 function tick() {
   time -= 1;
@@ -134,9 +119,7 @@ function startGame() {
   timerId = setInterval(tick, 1000);
 }
 startButton.addEventListener("click", startGame);
-answerAButton.addEventListener("click", rightAnswer);
-answerBButton.addEventListener("click", wrongAnswer);
-answerCButton.addEventListener("click", wrongAnswer);
+
 function addmessage(text) {
   let msg = document.createElement("p");
   msg.textContent = text;
@@ -174,14 +157,15 @@ function finishRound(choice) {
     playerScore += 1;
 
     resultDisplay.textContent = "Правильна відповідь!";
-  } else if (voteA > votesB && votesA > votesC) {
+  }
+
+  if (questions[current].right === 1 && votesA > votesB) {
     chatScore += 1;
-    scoreDisplay.textContent = `Ти: ${playerScore} · Чат: ${chatScore}`;
-    addmessage("Чат відповів правильно!");
-  } else {
-    current += 1;
+  } else if (questions[current].right === 2 && votesB > votesA) {
+    chatScore += 1;
   }
   scoreDisplay.textContent = `Ти: ${playerScore} · Чат: ${chatScore}`;
+  current += 1;
   if (current >= questions.length) {
     questionDisplay.textContent += " Гра завершена!";
     addmessage("Гра завершена!");
@@ -203,6 +187,6 @@ function tickB() {
 function tickC() {
   finishRound(3);
 }
-answerAButton.addEventListener("click", rightAnswer);
-answerBButton.addEventListener("click", wrongAnswer);
-answerCButton.addEventListener("click", wrongAnswer);
+answerAButton.addEventListener("click", tickA);
+answerBButton.addEventListener("click", tickB);
+answerCButton.addEventListener("click", tickC);
