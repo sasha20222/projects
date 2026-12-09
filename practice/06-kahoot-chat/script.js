@@ -13,9 +13,9 @@ let channel = "";
 let currentchannel = "";
 let votesDisplay = document.querySelector("#votes");
 
-let answersAButton = document.querySelector("#a");
-let answersBButton = document.querySelector("#b");
-let answersCButton = document.querySelector("#c");
+let answerAButton = document.querySelector("#a");
+let answerBButton = document.querySelector("#b");
+let answerCButton = document.querySelector("#c");
 let questions = [
   {
     question: "Чого я хочу?",
