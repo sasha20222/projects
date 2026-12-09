@@ -78,6 +78,10 @@ let votesB = 0;
 let votesC = 0;
 function showQuestion() {
   let q = questions[current];
+
+  answerAButton.textContent = `${q.keyA}: ${q.optA}`;
+  answerBButton.textContent = `${q.keyB}: ${q.optB}`;
+  answerCButton.textContent = `${q.keyC}: ${q.optC}`;
   questionDisplay.textContent = q.question;
   answerAButton.textContent = q.optA;
   answerBButton.textContent = q.optB;
