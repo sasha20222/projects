@@ -53,9 +53,9 @@ let questions = [
   },
   {
     question: "Яка у мене машина в етс2?",
-    keyA: "a",
-    keyB: "b",
-    keyC: "c",
+    keyA: "1",
+    keyB: "2",
+    keyC: "3",
     optA: "Volvo",
     optB: "Scania",
     optC: "MAN",
