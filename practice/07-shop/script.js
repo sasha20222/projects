@@ -37,5 +37,5 @@ function nextItem() {
   status.textContent = "";
   showItem();
 }
-addEventListener("click", buyButton, buy);
-addEventListener("click", nextButton, nextItem);
+buyButton.addEventListener("click", buy);
+nextButton.addEventListener("click", nextItem);
