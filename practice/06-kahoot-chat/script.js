@@ -11,11 +11,14 @@ let connectButton = document.querySelector("#connect");
 let socket;
 let channel = "";
 let currentchannel = "";
-let votesdisplay = document.querySelector("#votes");
+let votesDisplay = document.querySelector("#votes");
 
 let answerAButton = document.querySelector("#answerA");
 let answerBButton = document.querySelector("#answerB");
 let answerCButton = document.querySelector("#answerC");
+let answersAButton = document.querySelector("#a");
+let answersBButton = document.querySelector("#b");
+let answersCButton = document.querySelector("#c");
 let questions = [
   {
     question: "Чого я хочу?",
@@ -29,12 +32,12 @@ let questions = [
   },
   {
     question: "Що я люблю?",
-    key1: "1",
-    key2: "2",
-    key3: "3",
-    opt1: "Кодити",
-    opt2: "Спати",
-    opt3: "Їсти",
+    keyA: "1",
+    keyB: "2",
+    keyC: "3",
+    optA: "Кодити",
+    optB: "Спати",
+    optC: "Їсти",
     right: 1,
   },
   {
@@ -62,8 +65,6 @@ function showQuestion() {
   votesB = 0;
   votesC = 0;
   votesDisplay.textContent = "Чат: 0 — 0";
-  let time = 10;
-  let timerId = setInterval(tick, 1000);
 }
 function onopen() {
   socket.send("NICK justinfan12345");
@@ -82,11 +83,11 @@ function onmessage(event) {
     let vote = text.toLowerCase();
     let name = parts[0].split("!")[0].slice(1);
     addmessage(`${name}: ${text}`);
-    if (vote === "a") {
+    if (vote === qquestions[current].keyA) {
       votesA++;
-    } else if (vote === "b") {
+    } else if (vote === questions[current].keyB) {
       votesB++;
-    } else if (vote === "c") {
+    } else if (vote === questions[current].keyC) {
       votesC++;
     }
     votesDisplay.textContent = `Чат: ${votesA} — ${votesB}`;
@@ -123,9 +124,9 @@ function startGame() {
   timerId = setInterval(tick, 1000);
 }
 startButton.addEventListener("click", startGame);
-answersAButton.addEventListener("click", rightAnswer);
-answersBButton.addEventListener("click", wrongAnswer);
-answersCButton.addEventListener("click", wrongAnswer);
+answerAButton.addEventListener("click", rightAnswer);
+answerBButton.addEventListener("click", wrongAnswer);
+answerCButton.addEventListener("click", wrongAnswer);
 function addmessage(text) {
   let msg = document.createElement("p");
   msg.textContent = text;
