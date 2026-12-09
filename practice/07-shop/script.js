@@ -16,7 +16,6 @@ function showItem() {
   let item = itemsList[current];
   items.textContent = `Предмет: ${item.name}` + " - " + item.price + " монет";
   coinss.textContent = `Монети: ${coins}`;
-  status.textContent = `Статус: Готовий`;
 }
 showItem();
 function buy() {
@@ -35,6 +34,7 @@ function nextItem() {
     current = 0;
   }
   status.textContent = "";
+  showItem();
 }
 buyButton.addEventListener("click", buy);
 nextButton.addEventListener("click", nextItem);
