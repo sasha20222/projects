@@ -35,7 +35,6 @@ function nextItem() {
     current = 0;
   }
   status.textContent = "";
-  showItem();
 }
 buyButton.addEventListener("click", buy);
 nextButton.addEventListener("click", nextItem);
