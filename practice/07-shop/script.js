@@ -1,5 +1,5 @@
 let coinss = querySelector("#coins");
-let items = querySelector("#items");
+let items = querySelector("#item");
 let status = querySelector("#status");
 let buyButton = querySelector("#buy");
 let nextButton = querySelector("#next");
