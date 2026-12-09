@@ -13,9 +13,6 @@ let channel = "";
 let currentchannel = "";
 let votesDisplay = document.querySelector("#votes");
 
-let answerAButton = document.querySelector("#answerA");
-let answerBButton = document.querySelector("#answerB");
-let answerCButton = document.querySelector("#answerC");
 let answersAButton = document.querySelector("#a");
 let answersBButton = document.querySelector("#b");
 let answersCButton = document.querySelector("#c");
@@ -83,7 +80,7 @@ function onmessage(event) {
     let vote = text.toLowerCase();
     let name = parts[0].split("!")[0].slice(1);
     addmessage(`${name}: ${text}`);
-    if (vote === qquestions[current].keyA) {
+    if (vote === questions[current].keyA) {
       votesA++;
     } else if (vote === questions[current].keyB) {
       votesB++;
