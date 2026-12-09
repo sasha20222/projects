@@ -5,6 +5,11 @@ let buyButton = document.querySelector("#buy");
 let nextButton = document.querySelector("#next");
 let coins = 100;
 let current = 0;
+let earnButton = document.querySelector("#earn");
+function earn() {
+  coins += 50;
+  coinss.textContent = `Монети: ${coins}`;
+}
 let itemsList = [
   { name: "Меч", price: 50 },
   { name: "Щит", price: 30 },
@@ -38,3 +43,4 @@ function nextItem() {
 }
 buyButton.addEventListener("click", buy);
 nextButton.addEventListener("click", nextItem);
+earnButton.addEventListener("click", earn);
