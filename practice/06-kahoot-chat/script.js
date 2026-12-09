@@ -19,6 +19,7 @@ let answerCButton = document.querySelector("#c");
 let scoreDisplay = document.querySelector("#score");
 let playerScore = 0;
 let chatScore = 0;
+
 let questions = [
   {
     question: "Чого я хочу?",
@@ -93,12 +94,17 @@ function onmessage(event) {
     votesDisplay.textContent = `Чат: ${votesA} — ${votesB}`;
   }
 }
-function rightAnswer() {
+function tickA() {
   clearInterval(timerId);
   resultDisplay.textContent = "Правильна відповідь!";
   addmessage("Гравець відповів правильно.");
 }
-function wrongAnswer() {
+function tickB() {
+  clearInterval(timerId);
+  resultDisplay.textContent = "Неправильна відповідь!";
+  addmessage("Гравець відповів неправильно.");
+}
+function tickC() {
   clearInterval(timerId);
   resultDisplay.textContent = "Неправильна відповідь!";
   addmessage("Гравець відповів неправильно.");
@@ -166,10 +172,16 @@ function finishRound(choice) {
   clearInterval(timerId);
   if (choice === questions[current].right) {
     playerScore += 1;
-    scoreDisplay.textContent = `Ти: ${playerScore} · Чат: ${chatScore}`;
+
     resultDisplay.textContent = "Правильна відповідь!";
+  } else if (voteA > votesB && votesA > votesC) {
+    chatScore += 1;
+    scoreDisplay.textContent = `Ти: ${playerScore} · Чат: ${chatScore}`;
+    addmessage("Чат відповів правильно!");
+  } else {
+    current += 1;
   }
-  current += 1;
+  scoreDisplay.textContent = `Ти: ${playerScore} · Чат: ${chatScore}`;
   if (current >= questions.length) {
     questionDisplay.textContent += " Гра завершена!";
     addmessage("Гра завершена!");
@@ -191,3 +203,6 @@ function tickB() {
 function tickC() {
   finishRound(3);
 }
+answerAButton.addEventListener("click", rightAnswer);
+answerBButton.addEventListener("click", wrongAnswer);
+answerCButton.addEventListener("click", wrongAnswer);
