@@ -16,6 +16,9 @@ let votesDisplay = document.querySelector("#votes");
 let answerAButton = document.querySelector("#a");
 let answerBButton = document.querySelector("#b");
 let answerCButton = document.querySelector("#c");
+let scoreDisplay = document.querySelector("#score");
+let playerScore = 0;
+let chatScore = 0;
 let questions = [
   {
     question: "Чого я хочу?",
@@ -107,9 +110,13 @@ function tick() {
   if (time <= 0) {
     clearInterval(timerId);
     resultDisplay.textContent = "Час вийшов!";
+    finishRound();
   }
 }
 function startGame() {
+  playerScore = 0;
+  chatScore = 0;
+  scoreDisplay.textContent = `Ти: ${playerScore} · Чат: ${chatScore}`;
   current = 0;
   showQuestion();
   time = 10;
@@ -155,3 +162,32 @@ function connectToTwitch() {
   addmessage(`Підключення до каналу: ${channel}`);
 }
 connectButton.addEventListener("click", connectToTwitch);
+function finishRound(choice) {
+  clearInterval(timerId);
+  if (choice === questions[current].right) {
+    playerScore += 1;
+    scoreDisplay.textContent = `Ти: ${playerScore} · Чат: ${chatScore}`;
+    resultDisplay.textContent = "Правильна відповідь!";
+  }
+  current += 1;
+  if (current >= questions.length) {
+    questionDisplay.textContent += " Гра завершена!";
+    addmessage("Гра завершена!");
+    return;
+  } else {
+    showQuestion();
+    time = 10;
+    timers.textContent = `Час: ${time}`;
+    resultDisplay.textContent = "";
+    timerId = setInterval(tick, 1000);
+  }
+}
+function tickA() {
+  finishRound(1);
+}
+function tickB() {
+  finishRound(2);
+}
+function tickC() {
+  finishRound(3);
+}
