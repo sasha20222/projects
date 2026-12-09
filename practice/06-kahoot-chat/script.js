@@ -13,6 +13,56 @@ let connectButton = document.querySelector("#connect");
 let socket;
 let channel = "";
 let currentchannel = "";
+let votesdisplay = document.querySelector("#votes");
+let questions = [
+  {
+    question: "Чого я хочу?",
+    keyA: "a",
+    keyB: "b",
+    keyC: "c",
+    optA: "Модерку",
+    optB: "Мута",
+    optC: "Кодити",
+    right: 1,
+  },
+  {
+    question: "Що я люблю?",
+    key1: "1",
+    key2: "2",
+    key3: "3",
+    opt1: "Кодити",
+    opt2: "Спати",
+    opt3: "Їсти",
+    right: 1,
+  },
+  {
+    question: "Яка моя улюблена гра?",
+    keyA: "a",
+    keyB: "b",
+    keyC: "c",
+    optA: "7б",
+    optB: "бімба",
+    optC: "інскриптшн",
+    right: 1,
+  },
+];
+let current = 0;
+let votesA = 0;
+let votesB = 0;
+let votesC = 0;
+function showQuestion() {
+  let q = questions[current];
+  questionDisplay.textContent = q.question;
+  answerAButton.textContent = q.optA;
+  answerBButton.textContent = q.optB;
+  answerCButton.textContent = q.optC;
+  votesA = 0;
+  votesB = 0;
+  votesC = 0;
+  votesDisplay.textContent = "Чат: 0 — 0";
+  let time = 10;
+  let timerId = setInterval(tick, 1000);
+}
 function onopen() {
   socket.send("NICK justinfan12345");
   socket.send("JOIN #" + currentchannel);
@@ -26,9 +76,18 @@ function onmessage(event) {
   }
   if (raw.includes("PRIVMSG")) {
     let parts = raw.split("PRIVMSG #" + currentchannel + " :");
-    let text = parts[1];
+    let text = parts[1].trim();
+    let vote = text.toLowerCase();
     let name = parts[0].split("!")[0].slice(1);
     addmessage(`${name}: ${text}`);
+    if (vote === "a") {
+      votesA++;
+    } else if (vote === "b") {
+      votesB++;
+    } else if (vote === "c") {
+      votesC++;
+    }
+    votesDisplay.textContent = `Чат: ${votesA} — ${votesB}`;
   }
 }
 function rightAnswer() {
@@ -51,6 +110,8 @@ function tick() {
   }
 }
 function startGame() {
+  current = 0;
+  showQuestion();
   time = 10;
   chatDisplay.textContent = "";
   addmessage("Гра почалася! Відповідайте на запитання.");
