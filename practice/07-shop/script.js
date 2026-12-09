@@ -11,7 +11,7 @@ let itemsList = [
 ];
 function showItem() {
   let item = itemsList[current];
-  items.textContent = `Предмет: ${item.name}` + "-" + item.price + " монет";
+  items.textContent = `Предмет: ${item.name}` + " - " + item.price + " монет";
   coinss.textContent = `Монети: ${coins}`;
   status.textContent = `Статус: Готовий`;
 }
