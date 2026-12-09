@@ -8,6 +8,9 @@ let current = 0;
 let itemsList = [
   { name: "Меч", price: 50 },
   { name: "Щит", price: 30 },
+  { name: "Зілля", price: 20 },
+  { name: "Броня", price: 80 },
+  { name: "Книга заклять", price: 100 },
 ];
 function showItem() {
   let item = itemsList[current];
