@@ -26,7 +26,7 @@ function resetGame() {
   coins = 0;
   hpEl.textContent = "HP: " + hp;
   coinsEl.textContent = "Монети: " + coins;
-  statusEl.textContent = "Готовий до бою";
+  statusEl.textContent = "";
   console.log("Гра скинута! HP: " + hp + ", Монети: " + coins);
 }
 resetBtn.addEventListener("click", resetGame);
