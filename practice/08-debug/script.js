@@ -15,7 +15,6 @@ function train() {
 }
 
 function heal() {
-  hp = 50;
   hp += 30;
   hpEl.textContent = "HP: " + hp;
   statusEl.textContent = "Вилікувався!";
