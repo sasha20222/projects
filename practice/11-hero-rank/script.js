@@ -11,4 +11,3 @@ function fight() {
   console.log("Бій! XP:", xp);
 }
 fightBtn.addEventListener("click", fight);
-0;
