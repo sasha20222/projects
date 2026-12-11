@@ -14,9 +14,9 @@ function fight() {
 fightBtn.addEventListener("click", fight);
 function updateRank() {
   if (xp >= 100) {
-    rank = "Герой";
+    rank = "Легенда";
   } else if (xp >= 50) {
-    rank = "Досвідчений";
+    rank = "Боєць";
   } else {
     rank = "Новачок";
   }
