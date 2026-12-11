@@ -9,5 +9,17 @@ function fight() {
   xp += 30;
   xpEl.textContent = "XP: " + xp;
   console.log("Бій! XP:", xp);
+  updateRank();
 }
 fightBtn.addEventListener("click", fight);
+function updateRank() {
+  if (xp >= 100) {
+    rank = "Герой";
+  } else if (xp >= 50) {
+    rank = "Досвідчений";
+  } else {
+    rank = "Новачок";
+  }
+  rankEl.textContent = "Ранг: " + rank;
+  console.log("Ранг:", rank);
+}
