@@ -1,0 +1,14 @@
+body {
+  font-family: sans-serif;
+  padding: 20px;
+}
+
+#hp {
+  color: #16a34a;
+  font-weight: bold;
+}
+
+#mana {
+  color: #2563eb;
+  font-weight: bold;
+}
