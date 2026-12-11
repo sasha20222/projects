@@ -1,7 +1,7 @@
 let xpEl = document.querySelector("#xp");
 let rankEl = document.querySelector("#rank");
 let fightBtn = document.querySelector("#fight");
-
+let awardsEl = document.querySelector("#awards");
 let xp = 0;
 let rank = "Новачок";
 
@@ -10,6 +10,7 @@ function fight() {
   xpEl.textContent = "XP: " + xp;
   console.log("Бій! XP:", xp);
   updateRank();
+  updateAwards();
 }
 fightBtn.addEventListener("click", fight);
 function updateRank() {
@@ -22,4 +23,14 @@ function updateRank() {
   }
   rankEl.textContent = "Ранг: " + rank;
   console.log("Ранг:", rank);
+}
+function updateAwards() {
+  let text = "Нагороди: ";
+  if (xp >= 50) {
+    text += "Щит ";
+  }
+  if (xp >= 100) {
+    text += "Меч";
+  }
+  awardsEl.textContent = text;
 }
