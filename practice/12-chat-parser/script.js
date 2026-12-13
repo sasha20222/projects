@@ -13,3 +13,20 @@ function parseMessage() {
 }
 
 parseBtn.addEventListener("click", parseMessage);
+let lootBtn = document.querySelector("#showLoot");
+let lootEl = document.querySelector("#loot");
+
+function showLoot() {
+  let rawLoot = "Меч,Щит,Зілля";
+  let items = rawLoot.split(",");
+  let out = "Лут: ";
+
+  for (let i = 0; i < items.length; i += 1) {
+    out += items[i] + " ";
+    console.log(items[i]);
+  }
+
+  lootEl.textContent = out;
+}
+
+lootBtn.addEventListener("click", showLoot);
