@@ -13,6 +13,7 @@ function parseMessage() {
 }
 
 parseBtn.addEventListener("click", parseMessage);
+let lootInput = document.querySelector("#lootInput");
 let lootBtn = document.querySelector("#showLoot");
 let lootEl = document.querySelector("#loot");
 
