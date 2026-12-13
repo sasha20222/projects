@@ -17,7 +17,10 @@ let lootBtn = document.querySelector("#showLoot");
 let lootEl = document.querySelector("#loot");
 
 function showLoot() {
-  let rawLoot = "Меч,Щит,Зілля";
+  let rawLoot = lootInput.value.trim();
+  if (rawLoot === "") {
+    return;
+  }
   let items = rawLoot.split(",");
   let out = "Лут: ";
 
