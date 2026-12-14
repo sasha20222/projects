@@ -37,13 +37,8 @@ function heal() {
 }
 
 function toggleShield() {
-  let shieldEnabled = heroEl.classList.toggle("shield");
-  statusEl.textContent = shieldEnabled;
-  if (shieldEnabled) {
-    statusEl.textContent = "Статус: щит увімкнено";
-  } else {
-    statusEl.textContent = "Статус: щит вимкнено";
-  }
+  heroEl.classList.toggle("shield");
+  statusEl.textContent = "Статус: щит перемкнено";
 }
 
 hitBtn.addEventListener("click", hit);
