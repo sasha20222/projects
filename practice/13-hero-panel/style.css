@@ -1,0 +1,15 @@
+.card {
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.danger {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.shield {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+}
