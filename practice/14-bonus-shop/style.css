@@ -11,3 +11,22 @@
   border: 1px solid #d1d5db;
   background-color: #f3f4f6;
 }
+
+.cards {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.card {
+  box-sizing: border-box;
+  flex: 1 1 200px;
+  padding: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+.bought {
+  border-color: #16a34a;
+  background-color: #f0fdf4;
+}
