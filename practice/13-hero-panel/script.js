@@ -4,6 +4,8 @@ let statusEl = document.querySelector("#status");
 let hitBtn = document.querySelector("#hit");
 let healBtn = document.querySelector("#heal");
 let shieldBtn = document.querySelector("#shieldBtn");
+let logEl = document.querySelector("#log");
+let resetBtn = document.querySelector("#reset");
 
 let hp = 100;
 
@@ -21,6 +23,7 @@ function hit() {
 
   hpEl.textContent = "HP: " + hp;
   statusEl.textContent = "Статус: удар";
+  logEl.textContent += "Удар! ";
 }
 
 function heal() {
@@ -41,6 +44,16 @@ function toggleShield() {
   statusEl.textContent = "Статус: щит перемкнено";
 }
 
+function resetHero() {
+  hp = 100;
+  hpEl.textContent = "HP: 100";
+  statusEl.textContent = "Статус: готовий";
+  logEl.textContent = "Лог: ";
+  heroEl.classList.remove("danger");
+  heroEl.classList.remove("shield");
+}
+
 hitBtn.addEventListener("click", hit);
 healBtn.addEventListener("click", heal);
 shieldBtn.addEventListener("click", toggleShield);
+resetBtn.addEventListener("click", resetHero);
