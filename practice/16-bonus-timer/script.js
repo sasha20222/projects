@@ -36,7 +36,11 @@ function stopTimer() {
 }
 
 function hit() {
-  score += boostOn ? 20 : 10;
+  if (boostOn) {
+    score += 20;
+  } else {
+    score += 10;
+  }
   scoreElement.textContent = `Бали: ${score}`;
 }
 
