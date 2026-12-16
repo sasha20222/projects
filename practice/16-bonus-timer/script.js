@@ -3,12 +3,20 @@ let statusElement = document.querySelector('#status');
 let startButton = document.querySelector('#start');
 let stopButton = document.querySelector('#stop');
 let scoreElement = document.querySelector('#score');
+let bestEl = document.querySelector('#best');
 let hitButton = document.querySelector('#hit');
 let boostButton = document.querySelector('#boost');
 let timeLeft = 10;
 let timerId = null;
 let score = 0;
+let best = 0;
 let boostOn = false;
+let saved = localStorage.getItem('timerBest');
+
+if (saved !== null) {
+  best = Number(saved);
+  bestEl.textContent = `Рекорд: ${best}`;
+}
 
 function tick() {
   timeLeft -= 1;
@@ -42,6 +50,12 @@ function hit() {
     score += 10;
   }
   scoreElement.textContent = `Бали: ${score}`;
+
+  if (score > best) {
+    best = score;
+    bestEl.textContent = `Рекорд: ${best}`;
+    localStorage.setItem('timerBest', best);
+  }
 }
 
 function endBonus() {
