@@ -2,8 +2,13 @@ let timeElement = document.querySelector('#time');
 let statusElement = document.querySelector('#status');
 let startButton = document.querySelector('#start');
 let stopButton = document.querySelector('#stop');
+let scoreElement = document.querySelector('#score');
+let hitButton = document.querySelector('#hit');
+let boostButton = document.querySelector('#boost');
 let timeLeft = 10;
 let timerId = null;
+let score = 0;
+let boostOn = false;
 
 function tick() {
   timeLeft -= 1;
@@ -30,5 +35,25 @@ function stopTimer() {
   statusElement.textContent = 'Статус: зупинено';
 }
 
+function hit() {
+  score += boostOn ? 20 : 10;
+  scoreElement.textContent = `Бали: ${score}`;
+}
+
+function endBonus() {
+  boostOn = false;
+  statusElement.classList.remove('active');
+  statusElement.textContent = 'Бонус закінчився';
+}
+
+function startBonus() {
+  boostOn = true;
+  statusElement.classList.add('active');
+  statusElement.textContent = 'Бонус ×2 активний!';
+  setTimeout(endBonus, 3000);
+}
+
 startButton.addEventListener('click', startTimer);
 stopButton.addEventListener('click', stopTimer);
+hitButton.addEventListener('click', hit);
+boostButton.addEventListener('click', startBonus);
