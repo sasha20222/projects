@@ -12,7 +12,8 @@ async function loadHeroes() {
   let heroes = await response.json();
   listEl.innerHTML = "";
 
-  for (let hero of heroes) {
+  for (let i = 0; i < heroes.length; i++) {
+    let hero = heroes[i];
     let heroEl = document.createElement("p");
     heroEl.textContent = `${hero.name} — сила: ${hero.power}`;
     listEl.append(heroEl);
