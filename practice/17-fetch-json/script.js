@@ -1,19 +1,19 @@
-let statusEl = document.getElementById('status');
-let loadButton = document.getElementById('load');
-let listEl = document.getElementById('list');
+let statusEl = document.getElementById("status");
+let loadButton = document.getElementById("load");
+let listEl = document.getElementById("list");
 
 async function loadHeroes() {
-  let response = await fetch('heroes.json');
+  let response = await fetch("heroes.json");
   if (!response.ok) {
-    statusEl.textContent = 'Помилка завантаження!';
+    statusEl.textContent = "Помилка завантаження!";
     return;
   }
 
   let heroes = await response.json();
-  listEl.innerHTML = '';
+  listEl.innerHTML = "";
 
   for (let hero of heroes) {
-    let heroEl = document.createElement('p');
+    let heroEl = document.createElement("p");
     heroEl.textContent = `${hero.name} — сила: ${hero.power}`;
     listEl.append(heroEl);
   }
@@ -21,4 +21,4 @@ async function loadHeroes() {
   statusEl.textContent = `Знайдено героїв: ${heroes.length}`;
 }
 
-loadButton.addEventListener('click', loadHeroes);
+loadButton.addEventListener("click", loadHeroes);
