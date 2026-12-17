@@ -4,6 +4,7 @@ let strongButton = document.getElementById("strong");
 let listEl = document.getElementById("list");
 
 async function loadHeroes() {
+  localStorage.setItem("heroFilter", "all");
   let response = await fetch("heroes.json");
   if (!response.ok) {
     statusEl.textContent = "Помилка завантаження!";
@@ -26,6 +27,7 @@ async function loadHeroes() {
 loadButton.addEventListener("click", loadHeroes);
 
 async function loadStrong() {
+  localStorage.setItem("heroFilter", "strong");
   let response = await fetch("heroes.json");
   if (!response.ok) {
     statusEl.textContent = "Помилка завантаження!";
@@ -49,3 +51,10 @@ async function loadStrong() {
 }
 
 strongButton.addEventListener("click", loadStrong);
+
+let saved = localStorage.getItem("heroFilter");
+if (saved === "strong") {
+  loadStrong();
+} else if (saved === "all") {
+  loadHeroes();
+}
