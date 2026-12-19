@@ -10,27 +10,21 @@ let current = 0;
 let coins = 0;
 
 async function loadQuestions() {
-  try {
-    let response = await fetch("questions.json");
+  let response = await fetch("questions.json");
 
-    if (!response.ok) {
-      throw new Error(`Не вдалося завантажити питання: ${response.status}`);
-    }
-
-    questions = await response.json();
-    showQuestion();
-  } catch (error) {
+  if (!response.ok) {
     questionDisplay.textContent = "Не вдалося завантажити питання.";
-    statusDisplay.textContent = error.message;
-    console.error(error);
+    statusDisplay.textContent = `Помилка завантаження: ${response.status}`;
+    return;
   }
+
+  questions = await response.json();
+  showQuestion();
 }
 
 function showQuestion() {
   if (current >= questions.length) {
     questionDisplay.textContent = "Вікторину завершено!";
-    optA.disabled = true;
-    optB.disabled = true;
     return;
   }
 
