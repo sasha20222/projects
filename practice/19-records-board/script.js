@@ -5,6 +5,12 @@ let statusEl = document.getElementById("status");
 let listEl = document.getElementById("list");
 
 let records = [];
+let saved = localStorage.getItem('gameRecords');
+
+if (saved !== null) {
+  records = JSON.parse(saved);
+  renderList();
+}
 
 function renderList() {
   listEl.innerHTML = "";
@@ -26,6 +32,7 @@ function addRecord() {
   }
 
   records.push({ name: name, score: score });
+  localStorage.setItem('gameRecords', JSON.stringify(records));
   nameInput.value = "";
   scoreInput.value = "";
   statusEl.textContent = "Рекорд додано!";
