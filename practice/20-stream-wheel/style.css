@@ -85,8 +85,44 @@ button:active {
   transform: translateY(0);
 }
 
+.task-entry {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.task-entry input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px 14px;
+  color: #f5f4ff;
+  font: inherit;
+  background: #12131d;
+  border: 1px solid #45465d;
+  border-radius: 12px;
+}
+
+.task-entry input::placeholder {
+  color: #9292a8;
+}
+
+.task-entry button {
+  padding: 12px 18px;
+  white-space: nowrap;
+}
+
+#count {
+  margin: 14px 0 0;
+  color: #a7a7bd;
+  font-size: 0.9rem;
+}
+
 @media (max-width: 480px) {
   .game-card {
     padding: 36px 24px;
+  }
+
+  .task-entry {
+    flex-direction: column;
   }
 }
