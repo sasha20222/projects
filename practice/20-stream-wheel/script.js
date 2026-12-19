@@ -12,6 +12,11 @@ let tasks = [
   "Коментуй кожну свою дію",
 ];
 
+let saved = localStorage.getItem("streamTasks");
+if (saved !== null) {
+  tasks = JSON.parse(saved);
+}
+
 function spin() {
   let index = Math.floor(Math.random() * tasks.length);
   resultEl.textContent = tasks[index];
@@ -29,6 +34,7 @@ function addTask() {
   }
 
   tasks.push(text);
+  localStorage.setItem("streamTasks", JSON.stringify(tasks));
   taskInput.value = "";
   updateCount();
 }
