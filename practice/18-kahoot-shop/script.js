@@ -4,10 +4,15 @@ let questionDisplay = document.getElementById("question");
 let optA = document.getElementById("optA");
 let optB = document.getElementById("optB");
 let statusDisplay = document.getElementById("status");
+let startButton = document.getElementById("start");
+let buyTimeButton = document.getElementById("buyTime");
+let shopStatusDisplay = document.getElementById("shopStatus");
 
 let questions = [];
 let current = 0;
 let coins = 0;
+let timeLeft = 10;
+let timerId = null;
 
 async function loadQuestions() {
   let response = await fetch("questions.json");
@@ -58,7 +63,40 @@ function pickB() {
   answer(2);
 }
 
+function startGame() {
+  clearInterval(timerId);
+  current = 0;
+  timeLeft = 10;
+  timerDisplay.textContent = `Час: ${timeLeft}`;
+  showQuestion();
+  timerId = setInterval(tick, 1000);
+}
+
+function tick() {
+  timeLeft -= 1;
+  timerDisplay.textContent = `Час: ${timeLeft}`;
+
+  if (timeLeft <= 0) {
+    clearInterval(timerId);
+  }
+}
+
+function buyTime() {
+  if (coins < 20) {
+    shopStatusDisplay.textContent = "Недостатньо монет.";
+    return;
+  }
+
+  coins -= 20;
+  timeLeft += 5;
+  coinsDisplay.textContent = `Монети: ${coins}`;
+  timerDisplay.textContent = `Час: ${timeLeft}`;
+  shopStatusDisplay.textContent = "Додано 5 секунд!";
+}
+
 optA.addEventListener("click", pickA);
 optB.addEventListener("click", pickB);
+startButton.addEventListener("click", startGame);
+buyTimeButton.addEventListener("click", buyTime);
 
 loadQuestions();
