@@ -11,6 +11,13 @@ let shopStatusDisplay = document.getElementById("shopStatus");
 let questions = [];
 let current = 0;
 let coins = 0;
+let saved = localStorage.getItem('kahootCoins');
+
+if (saved !== null) {
+  coins = Number(saved);
+  coinsDisplay.textContent = `Монети: ${coins}`;
+}
+
 let timeLeft = 10;
 let timerId = null;
 
@@ -47,6 +54,7 @@ function answer(choice) {
     coins += 10;
     coinsDisplay.textContent = `Монети: ${coins}`;
     statusDisplay.textContent = "Правильно! +10 монет";
+    localStorage.setItem("kahootCoins", coins);
   } else {
     statusDisplay.textContent = "Неправильно";
   }
@@ -92,6 +100,7 @@ function buyTime() {
   coinsDisplay.textContent = `Монети: ${coins}`;
   timerDisplay.textContent = `Час: ${timeLeft}`;
   shopStatusDisplay.textContent = "Додано 5 секунд!";
+  localStorage.setItem("kahootCoins", coins);
 }
 
 optA.addEventListener("click", pickA);
