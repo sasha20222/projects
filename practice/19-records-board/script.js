@@ -1,6 +1,7 @@
 let nameInput = document.getElementById("playerName");
 let scoreInput = document.getElementById("playerScore");
 let addBtn = document.getElementById("addBtn");
+let clearBtn = document.getElementById("clearBtn");
 let statusEl = document.getElementById("status");
 let listEl = document.getElementById("list");
 
@@ -39,4 +40,12 @@ function addRecord() {
   renderList();
 }
 
+function clearRecords() {
+  records = [];
+  localStorage.removeItem('gameRecords');
+  renderList();
+  statusEl.textContent = "Таблицю очищено";
+}
+
 addBtn.addEventListener("click", addRecord);
+clearBtn.addEventListener("click", clearRecords);
