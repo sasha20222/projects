@@ -1,7 +1,7 @@
 let leftName = document.getElementById('leftName');
 let leftValue = document.getElementById('leftValue');
 let rightName = document.getElementById('rightName');
-let rightValue = document.getElementById('rightValue');
+let rightValueEl = document.getElementById('rightValue');
 let scoreDisplay = document.getElementById('score');
 let statusDisplay = document.getElementById('status');
 let higherBtn = document.getElementById('higherBtn');
@@ -32,7 +32,7 @@ function showRound() {
   leftName.textContent = cards[currentIndex].name;
   leftValue.textContent = cards[currentIndex].value;
   rightName.textContent = cards[nextIndex].name;
-  rightValue.textContent = '?';
+  rightValueEl.textContent = '?';
   statusDisplay.textContent = '';
   higherBtn.disabled = false;
   lowerBtn.disabled = false;
@@ -43,18 +43,23 @@ function checkGuess(guessHigher) {
     return;
   }
 
-  let isHigher = cards[nextIndex].value > cards[currentIndex].value;
-  let isCorrect = guessHigher === isHigher;
-  rightValue.textContent = cards[nextIndex].value;
+  let current = cards[currentIndex];
+  let next = cards[nextIndex];
+  rightValueEl.textContent = next.value;
+
+  let isCorrect = false;
+  if (guessHigher && next.value >= current.value) {
+    isCorrect = true;
+  } else if (!guessHigher && next.value <= current.value) {
+    isCorrect = true;
+  }
 
   if (isCorrect) {
     score += 1;
     scoreDisplay.textContent = `Рахунок: ${score}`;
-    statusDisplay.textContent = 'Правильно! Наступний раунд…';
+    statusDisplay.textContent = 'Правильно!';
   } else {
-    score = 0;
-    scoreDisplay.textContent = `Рахунок: ${score}`;
-    statusDisplay.textContent = 'Не зовсім. Рахунок скинуто — наступний раунд…';
+    statusDisplay.textContent = 'Неправильно!';
   }
 
   higherBtn.disabled = true;
