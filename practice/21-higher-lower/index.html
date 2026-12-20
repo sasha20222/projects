@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Математичні константи — Більше чи менше?</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="game">
+      <h1>Математичні константи</h1>
+      <p class="subtitle">Вгадай, яке число більше</p>
+      <p id="score">Рахунок: 0</p>
+
+      <div class="cards">
+        <div class="card">
+          <span class="card-label">Число A</span>
+          <h2 id="leftName"></h2>
+          <p id="leftValue"></p>
+        </div>
+        <div class="card">
+          <span class="card-label">Число B</span>
+          <h2 id="rightName"></h2>
+          <p id="rightValue">?</p>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button id="higherBtn" type="button">Більше</button>
+        <button id="lowerBtn" type="button">Менше</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
