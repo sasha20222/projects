@@ -67,12 +67,15 @@ function checkGuess(guessHigher) {
   setTimeout(showRound, 1200);
 }
 
-higherBtn.addEventListener('click', function () {
+function guessHigher() {
   checkGuess(true);
-});
+}
 
-lowerBtn.addEventListener('click', function () {
+function guessLower() {
   checkGuess(false);
-});
+}
+
+higherBtn.addEventListener('click', guessHigher);
+lowerBtn.addEventListener('click', guessLower);
 
 loadCards();
