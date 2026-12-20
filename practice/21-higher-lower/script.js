@@ -3,9 +3,10 @@ let leftValue = document.getElementById('leftValue');
 let rightName = document.getElementById('rightName');
 let rightValueEl = document.getElementById('rightValue');
 let scoreDisplay = document.getElementById('score');
-let statusDisplay = document.getElementById('status');
+let statusEl = document.getElementById('status');
 let higherBtn = document.getElementById('higherBtn');
 let lowerBtn = document.getElementById('lowerBtn');
+let nextBtn = document.getElementById('nextBtn');
 
 let cards = [];
 let currentIndex = 0;
@@ -15,7 +16,7 @@ let score = 0;
 async function loadCards() {
   let response = await fetch('data.json');
   if (!response.ok) {
-    statusDisplay.textContent = 'Не вдалося завантажити картки.';
+    statusEl.textContent = 'Не вдалося завантажити картки.';
     return;
   }
 
@@ -33,9 +34,10 @@ function showRound() {
   leftValue.textContent = cards[currentIndex].value;
   rightName.textContent = cards[nextIndex].name;
   rightValueEl.textContent = '?';
-  statusDisplay.textContent = '';
+  statusEl.textContent = '';
   higherBtn.disabled = false;
   lowerBtn.disabled = false;
+  nextBtn.disabled = true;
 }
 
 function checkGuess(guessHigher) {
@@ -57,19 +59,24 @@ function checkGuess(guessHigher) {
   if (isCorrect) {
     score += 1;
     scoreDisplay.textContent = `Рахунок: ${score}`;
-    statusDisplay.textContent = 'Правильно!';
+    statusEl.textContent = 'Правильно!';
   } else {
-    statusDisplay.textContent = 'Неправильно!';
+    statusEl.textContent = 'Неправильно!';
   }
 
   higherBtn.disabled = true;
   lowerBtn.disabled = true;
+  nextBtn.disabled = false;
+}
+
+function nextRound() {
   currentIndex = nextIndex;
   nextIndex = Math.floor(Math.random() * cards.length);
   while (nextIndex === currentIndex) {
     nextIndex = Math.floor(Math.random() * cards.length);
   }
-  setTimeout(showRound, 1200);
+  statusEl.textContent = '';
+  showRound();
 }
 
 function guessHigher() {
@@ -82,5 +89,6 @@ function guessLower() {
 
 higherBtn.addEventListener('click', guessHigher);
 lowerBtn.addEventListener('click', guessLower);
+nextBtn.addEventListener('click', nextRound);
 
 loadCards();
