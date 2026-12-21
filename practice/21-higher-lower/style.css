@@ -17,8 +17,7 @@ body {
   place-items: center;
   padding: 32px 20px;
   background:
-    radial-gradient(ellipse at top, #252448 0, transparent 55%),
-    #10131d;
+    radial-gradient(ellipse at top, #252448 0, transparent 55%), #10131d;
 }
 
 .game {
@@ -98,7 +97,9 @@ button {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
-  transition: background 150ms ease, transform 150ms ease;
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
 }
 
 button:hover:not(:disabled) {
@@ -117,12 +118,14 @@ button:disabled {
   font-weight: 600;
 }
 
-@media (max-width: 420px) {
-  .buttons {
-    flex-direction: column;
-  }
+.buttons {
+  flex-direction: column;
+}
 
-  button {
-    width: 100%;
-  }
+button {
+  width: 100%;
+}
+
+.hidden {
+  display: none;
 }

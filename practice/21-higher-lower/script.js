@@ -1,22 +1,25 @@
-let leftName = document.getElementById('leftName');
-let leftValue = document.getElementById('leftValue');
-let rightName = document.getElementById('rightName');
-let rightValueEl = document.getElementById('rightValue');
-let scoreDisplay = document.getElementById('score');
-let statusEl = document.getElementById('status');
-let higherBtn = document.getElementById('higherBtn');
-let lowerBtn = document.getElementById('lowerBtn');
-let nextBtn = document.getElementById('nextBtn');
+let leftName = document.getElementById("leftName");
+let leftValue = document.getElementById("leftValue");
+let rightName = document.getElementById("rightName");
+let rightValueEl = document.getElementById("rightValue");
+let scoreDisplay = document.getElementById("score");
+let statusEl = document.getElementById("status");
+let higherBtn = document.getElementById("higherBtn");
+let lowerBtn = document.getElementById("lowerBtn");
+let nextBtn = document.getElementById("nextBtn");
 
 let cards = [];
 let currentIndex = 0;
 let nextIndex = 1;
 let score = 0;
+let restartBtn = document.getElementById("restartBtn");
+
+let gameOver = false;
 
 async function loadCards() {
-  let response = await fetch('data.json');
+  let response = await fetch("data.json");
   if (!response.ok) {
-    statusEl.textContent = 'Не вдалося завантажити картки.';
+    statusEl.textContent = "Не вдалося завантажити картки.";
     return;
   }
 
@@ -33,15 +36,15 @@ function showRound() {
   leftName.textContent = cards[currentIndex].name;
   leftValue.textContent = cards[currentIndex].value;
   rightName.textContent = cards[nextIndex].name;
-  rightValueEl.textContent = '?';
-  statusEl.textContent = '';
+  rightValueEl.textContent = "?";
+  statusEl.textContent = "";
   higherBtn.disabled = false;
   lowerBtn.disabled = false;
   nextBtn.disabled = true;
 }
 
 function checkGuess(guessHigher) {
-  if (higherBtn.disabled) {
+  if (gameOver || higherBtn.disabled) {
     return;
   }
 
@@ -59,14 +62,18 @@ function checkGuess(guessHigher) {
   if (isCorrect) {
     score += 1;
     scoreDisplay.textContent = `Рахунок: ${score}`;
-    statusEl.textContent = 'Правильно!';
+    statusEl.textContent = "Правильно!";
+    higherBtn.disabled = true;
+    lowerBtn.disabled = true;
+    nextBtn.disabled = false;
   } else {
-    statusEl.textContent = 'Неправильно!';
+    gameOver = true;
+    higherBtn.disabled = true;
+    lowerBtn.disabled = true;
+    nextBtn.disabled = true;
+    statusEl.textContent = "Гра закінчена! Твоя серія: " + score;
+    restartBtn.classList.remove("hidden");
   }
-
-  higherBtn.disabled = true;
-  lowerBtn.disabled = true;
-  nextBtn.disabled = false;
 }
 
 function nextRound() {
@@ -75,7 +82,21 @@ function nextRound() {
   while (nextIndex === currentIndex) {
     nextIndex = Math.floor(Math.random() * cards.length);
   }
-  statusEl.textContent = '';
+  statusEl.textContent = "";
+  showRound();
+}
+
+function restartGame() {
+  score = 0;
+  gameOver = false;
+  scoreDisplay.textContent = "Рахунок: 0";
+  restartBtn.classList.add("hidden");
+
+  currentIndex = Math.floor(Math.random() * cards.length);
+  nextIndex = Math.floor(Math.random() * cards.length);
+  while (nextIndex === currentIndex) {
+    nextIndex = Math.floor(Math.random() * cards.length);
+  }
   showRound();
 }
 
@@ -87,8 +108,9 @@ function guessLower() {
   checkGuess(false);
 }
 
-higherBtn.addEventListener('click', guessHigher);
-lowerBtn.addEventListener('click', guessLower);
-nextBtn.addEventListener('click', nextRound);
+higherBtn.addEventListener("click", guessHigher);
+lowerBtn.addEventListener("click", guessLower);
+nextBtn.addEventListener("click", nextRound);
+restartBtn.addEventListener("click", restartGame);
 
 loadCards();
