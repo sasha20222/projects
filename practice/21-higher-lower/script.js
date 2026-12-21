@@ -7,6 +7,7 @@ let statusEl = document.getElementById("status");
 let higherBtn = document.getElementById("higherBtn");
 let lowerBtn = document.getElementById("lowerBtn");
 let nextBtn = document.getElementById("nextBtn");
+let rightCard = document.getElementById("rightCard");
 
 let cards = [];
 let currentIndex = 0;
@@ -33,6 +34,7 @@ async function loadCards() {
 }
 
 function showRound() {
+  rightCard.classList.remove("correct", "wrong");
   leftName.textContent = cards[currentIndex].name;
   leftValue.textContent = cards[currentIndex].value;
   rightName.textContent = cards[nextIndex].name;
@@ -60,6 +62,7 @@ function checkGuess(guessHigher) {
   }
 
   if (isCorrect) {
+    rightCard.classList.add("correct");
     score += 1;
     scoreDisplay.textContent = `Рахунок: ${score}`;
     statusEl.textContent = "Правильно!";
@@ -67,6 +70,7 @@ function checkGuess(guessHigher) {
     lowerBtn.disabled = true;
     nextBtn.disabled = false;
   } else {
+    rightCard.classList.add("wrong");
     gameOver = true;
     higherBtn.disabled = true;
     lowerBtn.disabled = true;

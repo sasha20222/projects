@@ -61,6 +61,16 @@ h1 {
   justify-content: center;
 }
 
+.card.correct {
+  border-color: #22c55e;
+  box-shadow: 0 0 24px #22c55e66;
+}
+
+.card.wrong {
+  border-color: #ef4444;
+  box-shadow: 0 0 24px #ef444466;
+}
+
 .card-label {
   color: #a9aec5;
   font-size: 0.85rem;
