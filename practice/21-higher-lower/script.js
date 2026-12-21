@@ -13,6 +13,7 @@ let cards = [];
 let currentIndex = 0;
 let nextIndex = 1;
 let score = 0;
+let nextTimer = null;
 let restartBtn = document.getElementById("restartBtn");
 
 let gameOver = false;
@@ -69,6 +70,7 @@ function checkGuess(guessHigher) {
     higherBtn.disabled = true;
     lowerBtn.disabled = true;
     nextBtn.disabled = false;
+    nextTimer = setTimeout(nextRound, 1200);
   } else {
     rightCard.classList.add("wrong");
     gameOver = true;
@@ -81,6 +83,7 @@ function checkGuess(guessHigher) {
 }
 
 function nextRound() {
+  clearTimeout(nextTimer);
   currentIndex = nextIndex;
   nextIndex = Math.floor(Math.random() * cards.length);
   while (nextIndex === currentIndex) {
@@ -91,6 +94,7 @@ function nextRound() {
 }
 
 function restartGame() {
+  clearTimeout(nextTimer);
   score = 0;
   gameOver = false;
   scoreDisplay.textContent = "Рахунок: 0";
