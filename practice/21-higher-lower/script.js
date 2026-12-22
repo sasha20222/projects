@@ -9,7 +9,8 @@ let higherBtn = document.getElementById("higherBtn");
 let lowerBtn = document.getElementById("lowerBtn");
 let nextBtn = document.getElementById("nextBtn");
 let rightCard = document.getElementById("rightCard");
-
+let rightSound = new Audio("sounds/right.wav");
+let wrongSound = new Audio("sounds/wrong.wav");
 let cards = [];
 let currentIndex = 0;
 let nextIndex = 1;
@@ -65,6 +66,8 @@ function checkGuess(guessHigher) {
   }
 
   if (isCorrect) {
+    rightSound.currentTime = 0;
+    rightSound.play();
     rightCard.classList.add("correct");
     score += 1;
     if (score > bestScore) {
@@ -79,6 +82,8 @@ function checkGuess(guessHigher) {
     nextBtn.disabled = false;
     nextTimer = setTimeout(nextRound, 1200);
   } else {
+    wrongSound.currentTime = 0;
+    wrongSound.play();
     rightCard.classList.add("wrong");
     gameOver = true;
     higherBtn.disabled = true;
