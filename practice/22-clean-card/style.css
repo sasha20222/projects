@@ -24,4 +24,6 @@ button {
 }
 .panel {
   margin: 20px auto;
+  padding: 123px;
+  background: #f5f5f5;
 }
