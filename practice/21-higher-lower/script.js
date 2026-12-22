@@ -3,6 +3,7 @@ let leftValue = document.getElementById("leftValue");
 let rightName = document.getElementById("rightName");
 let rightValueEl = document.getElementById("rightValue");
 let scoreDisplay = document.getElementById("score");
+let bestScoreEl = document.getElementById("bestScore");
 let statusEl = document.getElementById("status");
 let higherBtn = document.getElementById("higherBtn");
 let lowerBtn = document.getElementById("lowerBtn");
@@ -13,6 +14,7 @@ let cards = [];
 let currentIndex = 0;
 let nextIndex = 1;
 let score = 0;
+let bestScore = 0;
 let nextTimer = null;
 let restartBtn = document.getElementById("restartBtn");
 
@@ -65,6 +67,11 @@ function checkGuess(guessHigher) {
   if (isCorrect) {
     rightCard.classList.add("correct");
     score += 1;
+    if (score > bestScore) {
+      bestScore = score;
+      localStorage.setItem("higherLowerBest", bestScore);
+      bestScoreEl.textContent = `Рекорд: ${bestScore}`;
+    }
     scoreDisplay.textContent = `Рахунок: ${score}`;
     statusEl.textContent = "Правильно!";
     higherBtn.disabled = true;
@@ -120,5 +127,11 @@ higherBtn.addEventListener("click", guessHigher);
 lowerBtn.addEventListener("click", guessLower);
 nextBtn.addEventListener("click", nextRound);
 restartBtn.addEventListener("click", restartGame);
+
+let savedBestScore = localStorage.getItem("higherLowerBest");
+if (savedBestScore !== null) {
+  bestScore = Number(savedBestScore);
+  bestScoreEl.textContent = `Рекорд: ${bestScore}`;
+}
 
 loadCards();
