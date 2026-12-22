@@ -22,3 +22,6 @@ button {
   cursor: pointer;
   font-size: 16px;
 }
+.panel {
+  margin: 20px auto;
+}
