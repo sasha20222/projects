@@ -36,7 +36,7 @@ h1 { margin: 0; font-size: 40px; line-height: 1.15; }
 .intro { margin: 12px 0 20px; color: #555751; }
 .button-group { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.primary-button, .secondary-button {
+.primary-button, .secondary-button, .disabled-button {
   padding: 12px 18px;
   border-radius: 8px;
   font: inherit;
@@ -45,6 +45,7 @@ h1 { margin: 0; font-size: 40px; line-height: 1.15; }
 
 .primary-button { border: 0; background: #426b54; color: #fff; font-weight: bold; }
 .secondary-button { border: 1px solid #e4e2dc; background: #f4f3ef; color: #292a27; }
+.disabled-button:disabled { border: 1px solid #d5d4ce; background: #e9e8e3; color: #777873; cursor: not-allowed; }
 .primary-button:hover { background: #355640; }
 .secondary-button:hover { background: #eae9e5; }
 .primary-button:active { background: #2f4f3d; }
