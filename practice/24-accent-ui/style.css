@@ -7,8 +7,9 @@ body {
   padding: 24px 16px;
   background: #f4f3ef;
   color: #292a27;
-  font-family: Arial, sans-serif;
-  line-height: 1.5;
+  font:
+    16px/1.5 Arial,
+    sans-serif;
 }
 
 .page {
@@ -16,6 +17,7 @@ body {
   margin: 0 auto;
 }
 
+.top-bar,
 .section-heading {
   display: flex;
   align-items: center;
@@ -27,29 +29,36 @@ body {
   flex-wrap: wrap;
   margin-bottom: 24px;
 }
-
+.brand,
+.tagline,
+.task-count,
+.section-heading h2,
+.task h3,
 .task p {
   margin: 0;
 }
-
 .brand {
-  font-size: 1.1rem;
+  font-size: 18px;
   font-weight: bold;
 }
-
+.tagline,
+.eyebrow,
+.task-count,
+.task-number,
 .task p {
   color: #686a64;
 }
-
+.tagline,
+.task-count,
 .task p {
-  font-size: 0.9rem;
+  font-size: 14px;
 }
-
 .tagline {
   max-width: 150px;
   text-align: right;
 }
 
+.welcome,
 .tasks {
   padding: 24px;
   border: 1px solid #e4e2dc;
@@ -60,37 +69,19 @@ body {
 .welcome {
   margin-bottom: 16px;
 }
-
 .eyebrow {
-  font-size: 0.8rem;
+  margin: 0 0 8px;
+  font-size: 13px;
   font-weight: bold;
 }
-
 h1 {
   margin: 0;
   font-size: 40px;
   line-height: 1.15;
 }
-
 .intro {
   margin: 12px 0 20px;
   color: #555751;
-}
-
-.primary-button {
-  max-width: 100%;
-  padding: 12px 18px;
-  border: 0;
-  border-radius: 8px;
-  background: #426b54;
-  color: #fff;
-
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.primary-button:hover {
-  background: #355640;
 }
 .button-group {
   display: flex;
@@ -98,34 +89,47 @@ h1 {
   gap: 12px;
 }
 
+.primary-button,
 .secondary-button {
   padding: 12px 18px;
-  border: 1px solid #e4e2dc;
   border-radius: 8px;
-  background: #f4f3ef;
-  color: #292a27;
-  
+  font: inherit;
   cursor: pointer;
-}.secondary-button:hover {
-  background: #eae9e5;
 }
 
-
-
-
+.primary-button {
+  border: 0;
+  background: #426b54;
+  color: #fff;
+  font-weight: bold;
+}
+.secondary-button {
+  border: 1px solid #e4e2dc;
+  background: #f4f3ef;
+  color: #292a27;
+}
+.primary-button:hover {
+  background: #355640;
+}
 .secondary-button:hover {
-  background: #eae9e5;}
+  background: #eae9e5;
+}
+.primary-button:active {
+  background: #2f4f3d;
+}
+.secondary-button:active {
+  background: #deddd7;
+}
+
 .task {
   display: flex;
   gap: 16px;
   padding: 16px 0;
   border-top: 1px solid #eae9e5;
 }
-
 .task-number {
   font-weight: bold;
 }
-
 .task p {
   margin-top: 4px;
 }
