@@ -8,7 +8,7 @@ let commands = {};
 commands["!ігри"] = "Сьогодні обираємо гру разом із чатом!";
 commands["!діскорд"] = "Приєднуйся до Discord: https://discord.gg/A473frZXc";
 commands["!телеграм"] = "Наш Telegram: https://t.me/+w_O3CibbOh5mYjU0";
-commands["!розклад"] = "Стріми бувають регулярно. Стеж за анонсами в Discord!";
+commands["!розклад"] = "Стріми бувають регулярно. Стеж за анонсами в ТГ!";
 commands["!привіт"] = "Привіт! Радий бачити тебе на каналі!";
 
 function addChatMessage(text) {
