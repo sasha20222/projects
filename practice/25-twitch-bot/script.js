@@ -10,6 +10,7 @@ commands["!діскорд"] = "Приєднуйся до Discord: https://discor
 commands["!телеграм"] = "Наш Telegram: https://t.me/+w_O3CibbOh5mYjU0";
 commands["!розклад"] = "Стріми бувають регулярно. Стеж за анонсами в ТГ!";
 commands["!привіт"] = "Привіт! Радий бачити тебе на каналі!";
+commands["!кубик"] = "Кидаю кубик!";
 
 function addChatMessage(text) {
   let emptyState = chat.querySelector(".empty-state");
@@ -39,14 +40,20 @@ function sendMessage() {
   addChatMessage(nick + ": " + message);
 
   let command = message.toLowerCase().split(" ")[0];
+  let reply = commands[command];
+  if (command === "!кубик") {
+    reply = "На кубику випало " + (Math.floor(Math.random() * 6) + 1) + "!";
+  }
+
   if (
     command === "!ігри" ||
     command === "!діскорд" ||
     command === "!телеграм" ||
     command === "!розклад" ||
-    command === "!привіт"
+    command === "!привіт" ||
+    command === "!кубик"
   ) {
-    addChatMessage("Бот: " + commands[command]);
+    addChatMessage("Бот: " + reply);
     botCount.textContent = Number(botCount.textContent) + 1;
   }
 
