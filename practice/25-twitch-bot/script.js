@@ -3,7 +3,7 @@ let nickInput = document.querySelector("#nickInput");
 let msgInput = document.querySelector("#msgInput");
 let sendBtn = document.querySelector("#sendBtn");
 
-sendBtn.onclick = function () {
+function sendMessage() {
   let nick = nickInput.value.trim();
   let message = msgInput.value.trim();
 
@@ -22,18 +22,11 @@ sendBtn.onclick = function () {
 
   let messageElement = document.createElement("p");
   messageElement.className = "chat-message";
-
-  let nickElement = document.createElement("span");
-  nickElement.className = "message-nick";
-  nickElement.textContent = nick;
-
-  let textElement = document.createElement("span");
-  textElement.textContent = message;
-
-  messageElement.appendChild(nickElement);
-  messageElement.appendChild(textElement);
+  messageElement.textContent = nick + ": " + message;
   chat.appendChild(messageElement);
   chat.scrollTop = chat.scrollHeight;
   msgInput.value = "";
   msgInput.focus();
-};
+}
+
+sendBtn.onclick = sendMessage;

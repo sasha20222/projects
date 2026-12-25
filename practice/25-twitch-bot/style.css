@@ -64,7 +64,6 @@ h2 { margin: 0; font-size: 18px; }
 
 .empty-state { margin: auto; color: #77727e; }
 .chat-message { display: flex; gap: 8px; margin: 0; }
-.message-nick { color: #7546c8; font-weight: bold; }
 
 .chat-controls {
   padding: 20px;
