@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta
+      name="description"
+      content="Симулятор чату Twitch-каналу oleksandr986."
+    />
+    <title>Чат — oleksandr986</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="channel-header">
+        <div class="channel-mark" aria-hidden="true">o</div>
+        <div class="channel-info">
+          <p class="eyebrow">Симулятор Twitch-чату</p>
+          <h1>oleksandr986</h1>
+        </div>
+        <span class="live-status"><span aria-hidden="true"></span>Ефір</span>
+      </header>
+
+      <section class="chat-panel" aria-labelledby="chatTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Спільнота</p>
+            <h2 id="chatTitle">Чат трансляції</h2>
+          </div>
+          <div class="bot-counter">
+            <span class="counter-label">Спрацювання бота</span>
+            <span id="botCount" class="counter-value" aria-live="polite">0</span>
+          </div>
+        </div>
+
+        <div
+          id="chat"
+          class="chat-feed"
+          role="log"
+          aria-label="Повідомлення чату"
+          aria-live="polite"
+          aria-relevant="additions"
+        >
+          <p class="empty-state">Тут з’являться повідомлення чату</p>
+        </div>
+
+        <div class="chat-form">
+          <div class="form-fields">
+            <label class="field nick-field" for="nickInput">
+              <span>Ваш нік</span>
+              <input
+                id="nickInput"
+                name="nick"
+                type="text"
+                placeholder="Наприклад viewer123"
+                maxlength="25"
+                autocomplete="nickname"
+              />
+            </label>
+            <label class="field message-field" for="msgInput">
+              <span>Повідомлення</span>
+              <input
+                id="msgInput"
+                name="message"
+                type="text"
+                placeholder="Напишіть щось у чат..."
+                maxlength="300"
+                autocomplete="off"
+              />
+            </label>
+            <button id="sendBtn" type="button">Надіслати</button>
+          </div>
+        </div>
+      </section>
+      <p class="footer-note">Спілкуйтеся ввічливо та поважайте одне одного.</p>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
