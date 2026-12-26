@@ -70,6 +70,43 @@ h1 { margin: 0; font-size: 24px; }
   cursor: pointer;
 }
 
+.command-editor {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid #e2dfe7;
+  border-radius: 12px;
+  background: white;
+}
+
+.command-field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.command-field input {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e2dfe7;
+  border-radius: 8px;
+  font-family: Arial;
+}
+
+#addCmdBtn {
+  height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #7546c8;
+  color: white;
+  cursor: pointer;
+}
+
 .chat-panel {
   overflow: hidden;
   border: 1px solid #e2dfe7;

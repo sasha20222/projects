@@ -5,6 +5,9 @@ let sendBtn = document.querySelector("#sendBtn");
 let botCount = document.querySelector("#botCount");
 let channelInput = document.querySelector("#channelInput");
 let connectBtn = document.querySelector("#connectBtn");
+let cmdNameInput = document.querySelector("#cmdNameInput");
+let cmdReplyInput = document.querySelector("#cmdReplyInput");
+let addCmdBtn = document.querySelector("#addCmdBtn");
 let commands = {};
 let twitchSocket = null;
 let commandCooldown = 4000;
@@ -16,6 +19,48 @@ commands["!телеграм"] = "Наш Telegram: https://t.me/+w_O3CibbOh5mYjU0
 commands["!розклад"] = "Стріми бувають регулярно. Стеж за анонсами в ТГ!";
 commands["!привіт"] = "Привіт! Радий бачити тебе на каналі!";
 commands["!кубик"] = "Кидаю кубик!";
+
+let savedCommands = localStorage.getItem("twitchBotCommands");
+if (savedCommands) {
+  let parsedCommands = JSON.parse(savedCommands);
+  let savedNames = Object.keys(parsedCommands);
+  let savedIndex = 0;
+
+  while (savedIndex < savedNames.length) {
+    let name = savedNames[savedIndex];
+    commands[name] = parsedCommands[name];
+    savedIndex = savedIndex + 1;
+  }
+}
+
+addCmdBtn.onclick = function () {
+  let name = cmdNameInput.value.trim().toLowerCase();
+  let reply = cmdReplyInput.value.trim();
+
+  if (name === "" || reply === "") {
+    return;
+  }
+
+  if (name.charAt(0) !== "!") {
+    name = "!" + name;
+  }
+
+  commands[name] = reply;
+
+  let savedCommands = {};
+  let commandNames = Object.keys(commands);
+  let index = 0;
+
+  while (index < commandNames.length) {
+    let commandName = commandNames[index];
+    savedCommands[commandName] = commands[commandName];
+    index = index + 1;
+  }
+
+  localStorage.setItem("twitchBotCommands", JSON.stringify(savedCommands));
+  cmdNameInput.value = "";
+  cmdReplyInput.value = "";
+};
 
 function addChatMessage(text) {
   let emptyState = chat.querySelector(".empty-state");

@@ -34,6 +34,28 @@
         <button id="connectBtn" type="button">Підключити</button>
       </div>
 
+      <div class="command-editor">
+        <label class="command-field" for="cmdNameInput">
+          <span>Назва команди</span>
+          <input
+            id="cmdNameInput"
+            type="text"
+            placeholder="Наприклад !диск"
+            maxlength="30"
+          />
+        </label>
+        <label class="command-field" for="cmdReplyInput">
+          <span>Відповідь бота</span>
+          <input
+            id="cmdReplyInput"
+            type="text"
+            placeholder="Текст відповіді"
+            maxlength="300"
+          />
+        </label>
+        <button id="addCmdBtn" type="button">Додати</button>
+      </div>
+
       <section class="chat-panel" aria-labelledby="chatTitle">
         <div class="panel-heading">
           <div>
