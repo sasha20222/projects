@@ -3,7 +3,10 @@ let nickInput = document.querySelector("#nickInput");
 let msgInput = document.querySelector("#msgInput");
 let sendBtn = document.querySelector("#sendBtn");
 let botCount = document.querySelector("#botCount");
+let channelInput = document.querySelector("#channelInput");
+let connectBtn = document.querySelector("#connectBtn");
 let commands = {};
+let twitchSocket = null;
 
 commands["!ігри"] = "Сьогодні обираємо гру разом із чатом!";
 commands["!діскорд"] = "Приєднуйся до Discord: https://discord.gg/A473frZXc";
@@ -38,9 +41,23 @@ function sendMessage() {
   }
 
   addChatMessage(nick + ": " + message);
+  processBotCommand(message);
+  msgInput.value = "";
+  msgInput.focus();
+}
 
-  let command = message.toLowerCase().split(" ")[0];
+function processBotCommand(message) {
+  let cleanedMessage = message.trim().toLowerCase();
+  let command = "";
+  let charIndex = 0;
+
+  while (charIndex < cleanedMessage.length && cleanedMessage[charIndex] !== " ") {
+    command = command + cleanedMessage[charIndex];
+    charIndex = charIndex + 1;
+  }
+
   let reply = commands[command];
+
   if (command === "!кубик") {
     reply = "На кубику випало " + (Math.floor(Math.random() * 6) + 1) + "!";
   }
@@ -56,9 +73,59 @@ function sendMessage() {
     addChatMessage("Бот: " + reply);
     botCount.textContent = Number(botCount.textContent) + 1;
   }
-
-  msgInput.value = "";
-  msgInput.focus();
 }
 
 sendBtn.onclick = sendMessage;
+
+connectBtn.onclick = function () {
+  let channel = channelInput.value.trim().toLowerCase();
+  channel = channel.replace("#", "");
+
+  if (channel === "") {
+    return;
+  }
+
+  if (twitchSocket) {
+    twitchSocket.close();
+  }
+
+  twitchSocket = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
+
+  twitchSocket.onopen = function () {
+    let userNumber = Math.floor(Math.random() * 1000000);
+    twitchSocket.send("NICK justinfan" + userNumber);
+    twitchSocket.send("JOIN #" + channel);
+  };
+
+  twitchSocket.onmessage = function (event) {
+    let lines = event.data.split("\n");
+    let index = 0;
+
+    while (index < lines.length) {
+      let line = lines[index].replace("\r", "").trim();
+
+      if (line.indexOf("PING") === 0) {
+        twitchSocket.send("PONG " + line.substring(5));
+      }
+
+      if (line.indexOf("PRIVMSG") !== -1) {
+        let prefixEnd = line.indexOf(" PRIVMSG ");
+        let privmsgStart = line.indexOf(" :", prefixEnd);
+        let nickStart = line.lastIndexOf(":", prefixEnd) + 1;
+
+        if (prefixEnd !== -1 && privmsgStart !== -1) {
+          let nickAndHost = line.substring(nickStart, prefixEnd);
+          let nick = nickAndHost.split("!")[0];
+          let message = line.substring(privmsgStart + 2);
+
+          if (nick !== "" && message !== "") {
+            addChatMessage(nick + ": " + message);
+            processBotCommand(message);
+          }
+        }
+      }
+
+      index = index + 1;
+    }
+  };
+};
