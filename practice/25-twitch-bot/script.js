@@ -7,6 +7,8 @@ let channelInput = document.querySelector("#channelInput");
 let connectBtn = document.querySelector("#connectBtn");
 let commands = {};
 let twitchSocket = null;
+let commandCooldown = 4000;
+let lastCommandTime = {};
 
 commands["!ігри"] = "Сьогодні обираємо гру разом із чатом!";
 commands["!діскорд"] = "Приєднуйся до Discord: https://discord.gg/A473frZXc";
@@ -58,21 +60,25 @@ function processBotCommand(message) {
 
   let reply = commands[command];
 
+  if (reply === undefined) {
+    return;
+  }
+
+  let now = Date.now();
+  let lastTime = lastCommandTime[command];
+
+  if (lastTime && now - lastTime < commandCooldown) {
+    return;
+  }
+
+  lastCommandTime[command] = now;
+
   if (command === "!кубик") {
     reply = "На кубику випало " + (Math.floor(Math.random() * 6) + 1) + "!";
   }
 
-  if (
-    command === "!ігри" ||
-    command === "!діскорд" ||
-    command === "!телеграм" ||
-    command === "!розклад" ||
-    command === "!привіт" ||
-    command === "!кубик"
-  ) {
-    addChatMessage("Бот: " + reply);
-    botCount.textContent = Number(botCount.textContent) + 1;
-  }
+  addChatMessage("Бот: " + reply);
+  botCount.textContent = Number(botCount.textContent) + 1;
 }
 
 sendBtn.onclick = sendMessage;
