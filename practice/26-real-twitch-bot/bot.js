@@ -8,7 +8,7 @@ let channel = "#oleksandr986";
 let commands = {
   "!привіт": "Привіт, чат! 👋",
   "!ігри": "Граємо в різне! Напиши, у що хочеш зіграти.",
-  "!тг": "Telegram: https://t.me/c/3751509264/1",
+  "!тг": "Телеграм: https://t.me/c/3751509264/1",
 };
 
 let socket = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
@@ -40,7 +40,7 @@ function handleMessage(event) {
         let command = text.trim().split(" ")[0].toLowerCase();
         let response = commands[command];
         if (response) {
-          console.log(username + " used " + command + "; replying: " + response);
+          console.log(username + " використав команду " + command + "; відповідь: " + response);
           socket.send("PRIVMSG " + channel + " :" + response);
         }
       }
