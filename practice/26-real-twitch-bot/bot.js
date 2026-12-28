@@ -26,6 +26,7 @@ function handleMessage(event) {
   messageBuffer = lines.pop();
 
   for (let line of lines) {
+    console.log(line);
     if (line.startsWith("PING ")) {
       socket.send("PONG " + line.slice(5));
     } else {
@@ -34,13 +35,23 @@ function handleMessage(event) {
         parts.shift();
       }
 
-      if (parts.length > 3 && parts[1] === "PRIVMSG" && parts[2].toLowerCase() === channel) {
+      if (
+        parts.length > 3 &&
+        parts[1] === "PRIVMSG" &&
+        parts[2].toLowerCase() === channel
+      ) {
         let username = parts[0].slice(1).split("!")[0];
         let text = parts.slice(3).join(" ").slice(1);
         let command = text.trim().split(" ")[0].toLowerCase();
         let response = commands[command];
         if (response) {
-          console.log(username + " використав команду " + command + "; відповідь: " + response);
+          console.log(
+            username +
+              " використав команду " +
+              command +
+              "; відповідь: " +
+              response,
+          );
           socket.send("PRIVMSG #oleksandr986 :" + response);
         }
       }
