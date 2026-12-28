@@ -4,20 +4,49 @@ if (!token) {
   throw new Error("Set TWITCH_TOKEN in .env.");
 }
 
+let channel = "#oleksandr986";
+let commands = {
+  "!привіт": "Привіт, чат! 👋",
+  "!ігри": "Граємо в різне! Напиши, у що хочеш зіграти.",
+  "!тг": "Telegram: https://t.me/c/3751509264/1",
+};
+
 let socket = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
+let messageBuffer = "";
 
 function connect() {
   socket.send("PASS " + token);
   socket.send("NICK oleksandr986");
-  socket.send("JOIN #oleksandr986");
+  socket.send("JOIN " + channel);
 }
 
-function respondToPing(event) {
-  let message = String(event.data);
-  if (message.startsWith("PING ")) {
-    socket.send("PONG " + message.slice(5));
+function handleMessage(event) {
+  messageBuffer += event.data;
+  let lines = messageBuffer.split("\r\n");
+  messageBuffer = lines.pop();
+
+  for (let line of lines) {
+    if (line.startsWith("PING ")) {
+      socket.send("PONG " + line.slice(5));
+    } else {
+      let parts = line.split(" ");
+      if (parts[0].startsWith("@")) {
+        parts.shift();
+      }
+
+      if (parts.length > 3 && parts[1] === "PRIVMSG" && parts[2].toLowerCase() === channel) {
+        let username = parts[0].slice(1).split("!")[0];
+        let text = parts.slice(3).join(" ").slice(1);
+        let command = text.trim().split(" ")[0].toLowerCase();
+        let response = commands[command];
+        if (response) {
+          console.log(username + " used " + command + "; replying: " + response);
+          socket.send("PRIVMSG " + channel + " :" + response);
+        }
+      }
+    }
   }
 }
 
 socket.addEventListener("open", connect);
-socket.addEventListener("message", respondToPing);
+socket.addEventListener("message", handleMessage);
