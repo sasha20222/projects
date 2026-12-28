@@ -41,7 +41,7 @@ function handleMessage(event) {
         let response = commands[command];
         if (response) {
           console.log(username + " використав команду " + command + "; відповідь: " + response);
-          socket.send("PRIVMSG " + channel + " :" + response);
+          socket.send("PRIVMSG #oleksandr986 :" + response);
         }
       }
     }
