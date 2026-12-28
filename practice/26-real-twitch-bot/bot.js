@@ -44,6 +44,9 @@ function handleMessage(event) {
         let text = parts.slice(3).join(" ").slice(1);
         let command = text.trim().split(" ")[0].toLowerCase();
         let response = commands[command];
+        if (command === "!кубик") {
+          response = "Випало: " + (Math.floor(Math.random() * 6) + 1);
+        }
         if (response) {
           console.log(
             username +
