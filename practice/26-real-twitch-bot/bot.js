@@ -33,6 +33,8 @@ let ukrainianLetters =
 let cooldownCommands = [];
 let cooldownTimes = [];
 let cooldownDuration = 4000;
+let lastMessageUsers = [];
+let lastMessages = [];
 
 let socket = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
 let messageBuffer = "";
@@ -111,8 +113,22 @@ function handleMessage(event) {
           text += parts[index];
         }
         text = text.slice(1);
+        let viewer = username.toLowerCase();
+        let viewerIndex = lastMessageUsers.indexOf(viewer);
+        if (text !== "" && text[0] !== "!") {
+          if (viewerIndex === -1) {
+            lastMessageUsers.push(viewer);
+            lastMessages.push(text);
+            viewerIndex = lastMessageUsers.length - 1;
+          } else {
+            lastMessages[viewerIndex] = text;
+          }
+        }
         let command = text.trim().split(" ")[0].toLowerCase();
         let input = text.trim().slice(command.length).trim();
+        if (command === "!блін" && input === "" && viewerIndex >= 0) {
+          input = lastMessages[viewerIndex];
+        }
         let isKnownCommand =
           commands[command] !== undefined ||
           (command === "!блін" && input !== "") ||
