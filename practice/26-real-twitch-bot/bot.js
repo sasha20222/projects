@@ -11,9 +11,51 @@ let commands = {
   "!тг": "Телеграм: https://t.me/c/3751509264/1",
   "!кубик": "Кидаю кубик...",
 };
+let englishLetters = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
+let ukrainianLetters =
+  "йцукенгшщзфівапролдячсмитьЙЦУКЕНГШЩЗФІВАПРОЛДЯЧСМИТЬ";
 
 let socket = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
 let messageBuffer = "";
+
+function translateKeyboardLayout(text) {
+  let translated = "";
+  for (let index = 0; index < text.length; index++) {
+    let character = text[index];
+    let letterIndex = englishLetters.indexOf(character);
+    if (letterIndex >= 0) {
+      translated += ukrainianLetters[letterIndex];
+    } else {
+      translated += character;
+    }
+  }
+
+  let result = "";
+  for (let index = 0; index < translated.length; ) {
+    let greeting = "";
+    for (
+      let offset = 0;
+      offset < 6 && index + offset < translated.length;
+      offset++
+    ) {
+      greeting += translated[index + offset];
+    }
+    if (greeting.toLowerCase() === "привет") {
+      if (greeting === greeting.toUpperCase()) {
+        result += "ПРИВІТ";
+      } else if (greeting[0] === greeting[0].toUpperCase()) {
+        result += "Привіт";
+      } else {
+        result += "привіт";
+      }
+      index += 6;
+    } else {
+      result += translated[index];
+      index++;
+    }
+  }
+  return result;
+}
 
 function connect() {
   socket.send("PASS " + token);
@@ -42,9 +84,24 @@ function handleMessage(event) {
         parts[2].toLowerCase() === channel
       ) {
         let username = parts[0].slice(1).split("!")[0];
-        let text = parts.slice(3).join(" ").slice(1);
+        let text = "";
+        for (let index = 3; index < parts.length; index++) {
+          if (index > 3) {
+            text += " ";
+          }
+          text += parts[index];
+        }
+        text = text.slice(1);
         let command = text.trim().split(" ")[0].toLowerCase();
-        let response = commands[command];
+        let response;
+        if (command === "!блін") {
+          let input = text.trim().slice(command.length).trim();
+          if (input) {
+            response = translateKeyboardLayout(input);
+          }
+        } else {
+          response = commands[command];
+        }
         if (command === "!кубик") {
           response = "Випало: " + (Math.floor(Math.random() * 6) + 1);
         }
