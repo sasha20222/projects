@@ -1,7 +1,23 @@
+let fs = require("fs");
+let path = require("path");
 let token = process.env.TWITCH_TOKEN;
 
 if (!token) {
   throw new Error("Set TWITCH_TOKEN in .env.");
+}
+
+let statsPath = path.join(__dirname, "stats.json");
+let deaths = 0;
+if (fs.existsSync(statsPath)) {
+  let savedStats = JSON.parse(fs.readFileSync(statsPath, "utf8"));
+  if (
+    savedStats === null ||
+    !Number.isInteger(savedStats.deaths) ||
+    savedStats.deaths < 0
+  ) {
+    throw new Error("stats.json must contain a non-negative integer deaths value.");
+  }
+  deaths = savedStats.deaths;
 }
 
 let channel = "#oleksandr986";
@@ -14,6 +30,9 @@ let commands = {
 let englishLetters = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
 let ukrainianLetters =
   "йцукенгшщзфівапролдячсмитьЙЦУКЕНГШЩЗФІВАПРОЛДЯЧСМИТЬ";
+let cooldownCommands = [];
+let cooldownTimes = [];
+let cooldownDuration = 4000;
 
 let socket = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
 let messageBuffer = "";
@@ -58,9 +77,9 @@ function translateKeyboardLayout(text) {
 }
 
 function connect() {
-  socket.send("PASS " + token);
-  socket.send("NICK oleksandr986");
-  socket.send("JOIN " + channel);
+  socket.send("PASS " + token + "\r\n");
+  socket.send("NICK oleksandr986\r\n");
+  socket.send("JOIN " + channel + "\r\n");
 }
 
 function handleMessage(event) {
@@ -71,7 +90,7 @@ function handleMessage(event) {
   for (let line of lines) {
     console.log(line);
     if (line.startsWith("PING ")) {
-      socket.send("PONG " + line.slice(5));
+      socket.send("PONG " + line.slice(5) + "\r\n");
     } else {
       let parts = line.split(" ");
       if (parts[0].startsWith("@")) {
@@ -93,27 +112,53 @@ function handleMessage(event) {
         }
         text = text.slice(1);
         let command = text.trim().split(" ")[0].toLowerCase();
-        let response;
-        if (command === "!блін") {
-          let input = text.trim().slice(command.length).trim();
-          if (input) {
-            response = translateKeyboardLayout(input);
+        let input = text.trim().slice(command.length).trim();
+        let isKnownCommand =
+          commands[command] !== undefined ||
+          (command === "!блін" && input !== "") ||
+          command === "!смерті";
+        let shouldRunCommand = true;
+        if (isKnownCommand) {
+          let currentTime = Date.now();
+          let commandIndex = cooldownCommands.indexOf(command);
+          if (
+            commandIndex >= 0 &&
+            currentTime - cooldownTimes[commandIndex] < cooldownDuration
+          ) {
+            shouldRunCommand = false;
+          } else if (commandIndex >= 0) {
+            cooldownTimes[commandIndex] = currentTime;
+          } else {
+            cooldownCommands.push(command);
+            cooldownTimes.push(currentTime);
           }
-        } else {
-          response = commands[command];
         }
-        if (command === "!кубик") {
-          response = "Випало: " + (Math.floor(Math.random() * 6) + 1);
-        }
-        if (response) {
-          console.log(
-            username +
-              " використав команду " +
-              command +
-              "; відповідь: " +
-              response,
-          );
-          socket.send("PRIVMSG #oleksandr986 :" + response);
+        if (shouldRunCommand && isKnownCommand) {
+          let response;
+          if (command === "!блін") {
+            response = translateKeyboardLayout(input);
+          } else if (command === "!смерті") {
+            deaths++;
+            fs.writeFileSync(
+              statsPath,
+              JSON.stringify({ deaths: deaths }, null, 2),
+            );
+            response = "Смертей за стрім: " + deaths;
+          } else if (command === "!кубик") {
+            response = "Випало: " + (Math.floor(Math.random() * 6) + 1);
+          } else {
+            response = commands[command];
+          }
+          if (response) {
+            console.log(
+              username +
+                " використав команду " +
+                command +
+                "; відповідь: " +
+                response,
+            );
+            socket.send("PRIVMSG #oleksandr986 :" + response + "\r\n");
+          }
         }
       }
     }
