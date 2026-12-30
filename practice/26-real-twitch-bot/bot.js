@@ -8,7 +8,10 @@ if (!token) {
 
 let cards = JSON.parse(fs.readFileSync("data.json", "utf8"));
 let scoresPath = "scores.json";
-let scores = JSON.parse(fs.readFileSync(scoresPath, "utf8"));
+let scores = [];
+if (fs.existsSync(scoresPath)) {
+  scores = JSON.parse(fs.readFileSync(scoresPath, "utf8"));
+}
 
 let statsPath = path.join(__dirname, "stats.json");
 let deaths = 0;
