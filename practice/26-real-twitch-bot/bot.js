@@ -6,6 +6,8 @@ if (!token) {
   throw new Error("Set TWITCH_TOKEN in .env.");
 }
 
+let cards = JSON.parse(fs.readFileSync("data.json", "utf8"));
+
 let statsPath = path.join(__dirname, "stats.json");
 let deaths = 0;
 if (fs.existsSync(statsPath)) {
@@ -27,6 +29,7 @@ let commands = {
   "!тг": "Телеграм: https://t.me/c/3751509264/1",
   "!кубик": "Кидаю кубик...",
 };
+let game = null;
 let englishLetters = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
 let ukrainianLetters =
   "йцукенгшщзфівапролдячсмитьЙЦУКЕНГШЩЗФІВАПРОЛДЯЧСМИТЬ";
@@ -38,6 +41,19 @@ let lastMessages = [];
 
 let socket = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
 let messageBuffer = "";
+
+function showGameRound() {
+  let currentCard = cards[game.currentIndex];
+  let nextCard = cards[game.nextIndex];
+  return (
+    currentCard.name +
+    " (" +
+    currentCard.value +
+    ") → " +
+    nextCard.name +
+    " (?). Більше чи менше? Напиши !більше або !менше."
+  );
+}
 
 function translateKeyboardLayout(text) {
   let translated = "";
@@ -132,9 +148,17 @@ function handleMessage(event) {
         let isKnownCommand =
           commands[command] !== undefined ||
           (command === "!блін" && input !== "") ||
-          command === "!смерті";
+          command === "!смерті" ||
+          command === "!старт" ||
+          command === "!гра" ||
+          command === "!більше" ||
+          command === "!менше";
         let shouldRunCommand = true;
-        if (isKnownCommand) {
+        if (
+          isKnownCommand &&
+          command !== "!більше" &&
+          command !== "!менше"
+        ) {
           let currentTime = Date.now();
           let commandIndex = cooldownCommands.indexOf(command);
           if (
@@ -162,6 +186,60 @@ function handleMessage(event) {
             response = "Смертей за стрім: " + deaths;
           } else if (command === "!кубик") {
             response = "Випало: " + (Math.floor(Math.random() * 6) + 1);
+          } else if (command === "!старт" || command === "!гра") {
+            let currentIndex = Math.floor(Math.random() * cards.length);
+            let nextIndex = Math.floor(Math.random() * cards.length);
+            while (nextIndex === currentIndex) {
+              nextIndex = Math.floor(Math.random() * cards.length);
+            }
+            game = {
+              currentIndex: currentIndex,
+              nextIndex: nextIndex,
+              score: 0,
+            };
+            response = "Нова гра! " + showGameRound();
+          } else if (command === "!більше" || command === "!менше") {
+            if (game === null) {
+              response = "Спочатку почни гру командою !старт.";
+            } else {
+              let currentCard = cards[game.currentIndex];
+              let nextCard = cards[game.nextIndex];
+              let guessedHigher = command === "!більше";
+              let isCorrect = false;
+              if (
+                (guessedHigher && nextCard.value >= currentCard.value) ||
+                (!guessedHigher && nextCard.value <= currentCard.value)
+              ) {
+                isCorrect = true;
+              }
+              if (isCorrect) {
+                game.score++;
+                game.currentIndex = game.nextIndex;
+                game.nextIndex = Math.floor(Math.random() * cards.length);
+                while (game.nextIndex === game.currentIndex) {
+                  game.nextIndex = Math.floor(Math.random() * cards.length);
+                }
+                response =
+                  "Правильно! " +
+                  nextCard.name +
+                  " — " +
+                  nextCard.value +
+                  ". Серія: " +
+                  game.score +
+                  ". " +
+                  showGameRound();
+              } else {
+                response =
+                  "Неправильно! " +
+                  nextCard.name +
+                  " — " +
+                  nextCard.value +
+                  ". Гру завершено, твоя серія: " +
+                  game.score +
+                  ". Напиши !старт, щоб зіграти знову.";
+                game = null;
+              }
+            }
           } else {
             response = commands[command];
           }
