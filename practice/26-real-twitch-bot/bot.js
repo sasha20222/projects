@@ -7,6 +7,8 @@ if (!token) {
 }
 
 let cards = JSON.parse(fs.readFileSync("data.json", "utf8"));
+let scoresPath = "scores.json";
+let scores = JSON.parse(fs.readFileSync(scoresPath, "utf8"));
 
 let statsPath = path.join(__dirname, "stats.json");
 let deaths = 0;
@@ -152,7 +154,8 @@ function handleMessage(event) {
           command === "!старт" ||
           command === "!гра" ||
           command === "!більше" ||
-          command === "!менше";
+          command === "!менше" ||
+          command === "!топ";
         let shouldRunCommand = true;
         if (
           isKnownCommand &&
@@ -196,6 +199,7 @@ function handleMessage(event) {
               currentIndex: currentIndex,
               nextIndex: nextIndex,
               score: 0,
+              player: viewer,
             };
             response = "Нова гра! " + showGameRound();
           } else if (command === "!більше" || command === "!менше") {
@@ -214,6 +218,27 @@ function handleMessage(event) {
               }
               if (isCorrect) {
                 game.score++;
+                let playerIndex = -1;
+                for (let index = 0; index < scores.length; index++) {
+                  if (scores[index][0] === game.player) {
+                    playerIndex = index;
+                    break;
+                  }
+                }
+                if (
+                  playerIndex === -1 ||
+                  game.score > scores[playerIndex][1]
+                ) {
+                  if (playerIndex === -1) {
+                    scores.push([game.player, game.score]);
+                  } else {
+                    scores[playerIndex][1] = game.score;
+                  }
+                  fs.writeFileSync(
+                    scoresPath,
+                    JSON.stringify(scores, null, 2),
+                  );
+                }
                 game.currentIndex = game.nextIndex;
                 game.nextIndex = Math.floor(Math.random() * cards.length);
                 while (game.nextIndex === game.currentIndex) {
@@ -238,6 +263,35 @@ function handleMessage(event) {
                   game.score +
                   ". Напиши !старт, щоб зіграти знову.";
                 game = null;
+              }
+            }
+          } else if (command === "!топ") {
+            let topPlayers = scores.slice();
+            if (topPlayers.length === 0) {
+              response = "Поки що рекордів немає.";
+            } else {
+              response = "Топ: ";
+              for (
+                let rank = 0;
+                rank < 5 && topPlayers.length > 0;
+                rank++
+              ) {
+                let bestIndex = 0;
+                for (let index = 1; index < topPlayers.length; index++) {
+                  if (topPlayers[index][1] > topPlayers[bestIndex][1]) {
+                    bestIndex = index;
+                  }
+                }
+                if (rank > 0) {
+                  response += ", ";
+                }
+                let bestPlayer = topPlayers.splice(bestIndex, 1)[0];
+                response +=
+                  (rank + 1) +
+                  ". " +
+                  bestPlayer[0] +
+                  " — " +
+                  bestPlayer[1];
               }
             }
           } else {
