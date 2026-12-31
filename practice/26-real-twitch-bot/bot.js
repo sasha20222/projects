@@ -62,7 +62,7 @@ function speakMessage(text) {
       "-NoProfile",
       "-NonInteractive",
       "-Command",
-      "$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName System.Speech; $synthesizer = New-Object System.Speech.Synthesis.SpeechSynthesizer; $synthesizer.Speak($env:CHAT_MESSAGE); $synthesizer.Dispose()",
+      "$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName System.Speech; $synthesizer = New-Object System.Speech.Synthesis.SpeechSynthesizer; $voice = $synthesizer.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Culture.Name -like 'uk*' } | Select-Object -First 1; if ($null -eq $voice) { throw 'No Ukrainian speech voice is installed.' }; $synthesizer.SelectVoice($voice.VoiceInfo.Name); $synthesizer.Rate = -1; $escapedText = [System.Security.SecurityElement]::Escape($env:CHAT_MESSAGE); $ssml = '<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"uk-UA\"><lang xml:lang=\"uk-UA\">' + $escapedText + '</lang></speak>'; $synthesizer.SpeakSsml($ssml); $synthesizer.Dispose()",
     ],
     {
       env: Object.assign({}, process.env, { CHAT_MESSAGE: text }),
