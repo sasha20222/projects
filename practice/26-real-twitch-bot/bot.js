@@ -64,6 +64,10 @@ function stopSpeech() {
 }
 
 function speakMessage(text) {
+  if (!speechEnabled) {
+    return;
+  }
+
   let speechProcess = spawn(
     "powershell.exe",
     [
@@ -192,6 +196,17 @@ function handleMessage(event) {
           if (!speechEnabled) {
             stopSpeech();
           }
+          let response = "";
+          if (speechEnabled) {
+            response = "Озвучення увімкнено.";
+          } else {
+            response = "Озвучення вимкнено.";
+          }
+          console.log(
+            username + " перемкнув озвучення: " + response,
+          );
+          socket.send("PRIVMSG #oleksandr986 :" + response + "\r\n");
+          continue;
         }
         let viewerIndex = lastMessageUsers.indexOf(viewer);
         let messageToSpeak = text.trim();
@@ -221,14 +236,12 @@ function handleMessage(event) {
           command === "!гра" ||
           command === "!більше" ||
           command === "!менше" ||
-          command === "!топ" ||
-          command === "!озвучка";
+          command === "!топ";
         let shouldRunCommand = true;
         if (
           isKnownCommand &&
           command !== "!більше" &&
-          command !== "!менше" &&
-          command !== "!озвучка"
+          command !== "!менше"
         ) {
           let currentTime = Date.now();
           let commandIndex = cooldownCommands.indexOf(command);
@@ -246,13 +259,7 @@ function handleMessage(event) {
         }
         if (shouldRunCommand && isKnownCommand) {
           let response;
-          if (command === "!озвучка") {
-            if (speechEnabled) {
-              response = "Озвучення увімкнено.";
-            } else {
-              response = "Озвучення вимкнено.";
-            }
-          } else if (command === "!блін") {
+          if (command === "!блін") {
             response = translateKeyboardLayout(input);
           } else if (command === "!смерті") {
             deaths++;
