@@ -29,6 +29,7 @@ if (fs.existsSync(statsPath)) {
 }
 
 let channel = "#oleksandr986";
+let speechEnabled = true;
 let botsNotToSpeak = [
   "nightbot",
   "streamelements",
@@ -175,8 +176,12 @@ function handleMessage(event) {
         }
         let viewerIndex = lastMessageUsers.indexOf(viewer);
         let messageToSpeak = text.trim();
-        if (messageToSpeak !== "" && messageToSpeak[0] !== "!") {
-          speakMessage(messageToSpeak);
+        let isChatMessage =
+          messageToSpeak !== "" && messageToSpeak[0] !== "!";
+        if (isChatMessage) {
+          if (speechEnabled) {
+            speakMessage(messageToSpeak);
+          }
           if (viewerIndex === -1) {
             lastMessageUsers.push(viewer);
             lastMessages.push(text);
@@ -198,12 +203,14 @@ function handleMessage(event) {
           command === "!гра" ||
           command === "!більше" ||
           command === "!менше" ||
-          command === "!топ";
+          command === "!топ" ||
+          command === "!озвучка";
         let shouldRunCommand = true;
         if (
           isKnownCommand &&
           command !== "!більше" &&
-          command !== "!менше"
+          command !== "!менше" &&
+          command !== "!озвучка"
         ) {
           let currentTime = Date.now();
           let commandIndex = cooldownCommands.indexOf(command);
@@ -221,7 +228,14 @@ function handleMessage(event) {
         }
         if (shouldRunCommand && isKnownCommand) {
           let response;
-          if (command === "!блін") {
+          if (command === "!озвучка") {
+            speechEnabled = !speechEnabled;
+            if (speechEnabled) {
+              response = "Озвучення увімкнено.";
+            } else {
+              response = "Озвучення вимкнено.";
+            }
+          } else if (command === "!блін") {
             response = translateKeyboardLayout(input);
           } else if (command === "!смерті") {
             deaths++;
