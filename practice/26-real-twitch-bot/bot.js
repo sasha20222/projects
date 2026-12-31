@@ -52,9 +52,16 @@ let cooldownTimes = [];
 let cooldownDuration = 4000;
 let lastMessageUsers = [];
 let lastMessages = [];
+let speechProcesses = [];
 
 let socket = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
 let messageBuffer = "";
+
+function stopSpeech() {
+  for (let index = 0; index < speechProcesses.length; index++) {
+    speechProcesses[index].kill();
+  }
+}
 
 function speakMessage(text) {
   let speechProcess = spawn(
@@ -70,6 +77,7 @@ function speakMessage(text) {
       windowsHide: true,
     },
   );
+  speechProcesses.push(speechProcess);
   speechProcess.stderr.on("data", function (error) {
     console.error("Помилка озвучення:", error.toString().trim());
   });
@@ -77,7 +85,11 @@ function speakMessage(text) {
     console.error("Не вдалося запустити озвучення:", error);
   });
   speechProcess.on("close", function (code) {
-    if (code !== 0) {
+    let processIndex = speechProcesses.indexOf(speechProcess);
+    if (processIndex >= 0) {
+      speechProcesses.splice(processIndex, 1);
+    }
+    if (code !== 0 && code !== null) {
       console.error("PowerShell озвучення завершилося з кодом " + code);
     }
   });
@@ -177,6 +189,9 @@ function handleMessage(event) {
         let command = text.trim().split(" ")[0].toLowerCase();
         if (command === "!озвучка") {
           speechEnabled = !speechEnabled;
+          if (!speechEnabled) {
+            stopSpeech();
+          }
         }
         let viewerIndex = lastMessageUsers.indexOf(viewer);
         let messageToSpeak = text.trim();
