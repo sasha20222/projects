@@ -187,9 +187,6 @@ function handleMessage(event) {
         }
         text = text.slice(1);
         let viewer = username.toLowerCase();
-        if (botsNotToSpeak.includes(viewer)) {
-          continue;
-        }
         let command = text.trim().split(" ")[0].toLowerCase();
         if (command === "!озвучка") {
           speechEnabled = !speechEnabled;
@@ -213,7 +210,7 @@ function handleMessage(event) {
         let isChatMessage =
           messageToSpeak !== "" && messageToSpeak[0] !== "!";
         if (isChatMessage) {
-          if (speechEnabled) {
+          if (speechEnabled && !botsNotToSpeak.includes(viewer)) {
             speakMessage(messageToSpeak);
           }
           if (viewerIndex === -1) {
