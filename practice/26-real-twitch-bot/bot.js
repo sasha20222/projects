@@ -1,5 +1,6 @@
 let fs = require("fs");
 let path = require("path");
+let spawn = require("child_process").spawn;
 let token = process.env.TWITCH_TOKEN;
 
 if (!token) {
@@ -28,6 +29,13 @@ if (fs.existsSync(statsPath)) {
 }
 
 let channel = "#oleksandr986";
+let botsNotToSpeak = [
+  "nightbot",
+  "streamelements",
+  "moobot",
+  "botolich",
+  "oleksandr986",
+];
 let commands = {
   "!привіт": "Привіт, чат! 👋",
   "!ігри": "Граємо в різне! Напиши, у що хочеш зіграти.",
@@ -46,6 +54,33 @@ let lastMessages = [];
 
 let socket = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
 let messageBuffer = "";
+
+function speakMessage(text) {
+  let speechProcess = spawn(
+    "powershell.exe",
+    [
+      "-NoProfile",
+      "-NonInteractive",
+      "-Command",
+      "$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName System.Speech; $synthesizer = New-Object System.Speech.Synthesis.SpeechSynthesizer; $synthesizer.Speak($env:CHAT_MESSAGE); $synthesizer.Dispose()",
+    ],
+    {
+      env: Object.assign({}, process.env, { CHAT_MESSAGE: text }),
+      windowsHide: true,
+    },
+  );
+  speechProcess.stderr.on("data", function (error) {
+    console.error("Помилка озвучення:", error.toString().trim());
+  });
+  speechProcess.on("error", function (error) {
+    console.error("Не вдалося запустити озвучення:", error);
+  });
+  speechProcess.on("close", function (code) {
+    if (code !== 0) {
+      console.error("PowerShell озвучення завершилося з кодом " + code);
+    }
+  });
+}
 
 function showGameRound() {
   let currentCard = cards[game.currentIndex];
@@ -135,8 +170,13 @@ function handleMessage(event) {
         }
         text = text.slice(1);
         let viewer = username.toLowerCase();
+        if (botsNotToSpeak.includes(viewer)) {
+          continue;
+        }
         let viewerIndex = lastMessageUsers.indexOf(viewer);
-        if (text !== "" && text[0] !== "!") {
+        let messageToSpeak = text.trim();
+        if (messageToSpeak !== "" && messageToSpeak[0] !== "!") {
+          speakMessage(messageToSpeak);
           if (viewerIndex === -1) {
             lastMessageUsers.push(viewer);
             lastMessages.push(text);
