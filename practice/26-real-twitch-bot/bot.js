@@ -30,6 +30,7 @@ if (fs.existsSync(statsPath)) {
 
 let channel = "#oleksandr986";
 let speechEnabled = true;
+let botsPath = path.join(__dirname, "bots.json");
 let botsNotToSpeak = [
   "nightbot",
   "streamelements",
@@ -37,6 +38,24 @@ let botsNotToSpeak = [
   "botolich",
   "oleksandr986",
 ];
+if (fs.existsSync(botsPath)) {
+  let savedBots = JSON.parse(fs.readFileSync(botsPath, "utf8"));
+  if (!Array.isArray(savedBots)) {
+    throw new Error("bots.json must contain an array of bot names.");
+  }
+  for (let index = 0; index < savedBots.length; index++) {
+    if (
+      typeof savedBots[index] !== "string" ||
+      savedBots[index].trim() === ""
+    ) {
+      throw new Error("bots.json must contain only non-empty bot names.");
+    }
+    let savedBot = savedBots[index].trim().toLowerCase();
+    if (!botsNotToSpeak.includes(savedBot)) {
+      botsNotToSpeak.push(savedBot);
+    }
+  }
+}
 let spamPhrases = [
   "buy followers",
   "buy viewers",
@@ -61,6 +80,19 @@ let lastMessages = [];
 
 let socket = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
 let messageBuffer = "";
+
+function addIgnoredBot(username) {
+  let normalizedUsername = username.trim().replace(/^@/, "").toLowerCase();
+  if (
+    normalizedUsername === "" ||
+    botsNotToSpeak.includes(normalizedUsername)
+  ) {
+    return false;
+  }
+  botsNotToSpeak.push(normalizedUsername);
+  fs.writeFileSync(botsPath, JSON.stringify(botsNotToSpeak, null, 2));
+  return true;
+}
 
 function speakMessage(text) {
   if (!speechEnabled) {
@@ -190,9 +222,7 @@ function handleMessage(event) {
           }
         }
         if (matchedSpamPhrase !== "") {
-          if (!botsNotToSpeak.includes(viewer)) {
-            botsNotToSpeak.push(viewer);
-          }
+          addIgnoredBot(viewer);
           let blockNotice =
             "Повідомлення від @" + username + " заблоковано як спам.";
           console.log(blockNotice + " Фраза: " + matchedSpamPhrase);
@@ -242,12 +272,16 @@ function handleMessage(event) {
           command === "!гра" ||
           command === "!більше" ||
           command === "!менше" ||
-          command === "!топ";
+          command === "!топ" ||
+          command === "!банбот" ||
+          command === "!ігнор";
         let shouldRunCommand = true;
         if (
           isKnownCommand &&
           command !== "!більше" &&
-          command !== "!менше"
+          command !== "!менше" &&
+          command !== "!банбот" &&
+          command !== "!ігнор"
         ) {
           let currentTime = Date.now();
           let commandIndex = cooldownCommands.indexOf(command);
@@ -265,7 +299,17 @@ function handleMessage(event) {
         }
         if (shouldRunCommand && isKnownCommand) {
           let response;
-          if (command === "!блін") {
+          if (command === "!банбот" || command === "!ігнор") {
+            let targetBot = input.trim().split(/\s+/)[0].replace(/^@/, "");
+            targetBot = targetBot.toLowerCase();
+            if (targetBot === "") {
+              response = "Вкажи нік: !" + command.slice(1) + " нік.";
+            } else if (addIgnoredBot(targetBot)) {
+              response = "@" + targetBot + " додано до списку ігнорованих.";
+            } else {
+              response = "@" + targetBot + " уже є у списку ігнорованих.";
+            }
+          } else if (command === "!блін") {
             response = translateKeyboardLayout(input);
           } else if (command === "!смерті") {
             deaths++;
