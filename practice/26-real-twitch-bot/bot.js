@@ -37,6 +37,12 @@ let botsNotToSpeak = [
   "botolich",
   "oleksandr986",
 ];
+let spamPhrases = [
+  "buy followers",
+  "buy viewers",
+  "cheap followers",
+  "cheap viewers",
+];
 let commands = {
   "!привіт": "Привіт, чат! 👋",
   "!ігри": "Граємо в різне! Напиши, у що хочеш зіграти.",
@@ -175,6 +181,24 @@ function handleMessage(event) {
         }
         text = text.slice(1);
         let viewer = username.toLowerCase();
+        let normalizedText = text.toLowerCase();
+        let matchedSpamPhrase = "";
+        for (let index = 0; index < spamPhrases.length; index++) {
+          if (normalizedText.indexOf(spamPhrases[index]) !== -1) {
+            matchedSpamPhrase = spamPhrases[index];
+            break;
+          }
+        }
+        if (matchedSpamPhrase !== "") {
+          if (!botsNotToSpeak.includes(viewer)) {
+            botsNotToSpeak.push(viewer);
+          }
+          let blockNotice =
+            "Повідомлення від @" + username + " заблоковано як спам.";
+          console.log(blockNotice + " Фраза: " + matchedSpamPhrase);
+          socket.send("PRIVMSG #oleksandr986 :" + blockNotice + "\r\n");
+          continue;
+        }
         let command = text.trim().split(" ")[0].toLowerCase();
         if (command === "!озвучка") {
           speechEnabled = !speechEnabled;
