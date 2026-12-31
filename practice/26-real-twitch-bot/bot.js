@@ -174,6 +174,10 @@ function handleMessage(event) {
         if (botsNotToSpeak.includes(viewer)) {
           continue;
         }
+        let command = text.trim().split(" ")[0].toLowerCase();
+        if (command === "!озвучка") {
+          speechEnabled = !speechEnabled;
+        }
         let viewerIndex = lastMessageUsers.indexOf(viewer);
         let messageToSpeak = text.trim();
         let isChatMessage =
@@ -190,7 +194,6 @@ function handleMessage(event) {
             lastMessages[viewerIndex] = text;
           }
         }
-        let command = text.trim().split(" ")[0].toLowerCase();
         let input = text.trim().slice(command.length).trim();
         if (command === "!блін" && input === "" && viewerIndex >= 0) {
           input = lastMessages[viewerIndex];
@@ -229,7 +232,6 @@ function handleMessage(event) {
         if (shouldRunCommand && isKnownCommand) {
           let response;
           if (command === "!озвучка") {
-            speechEnabled = !speechEnabled;
             if (speechEnabled) {
               response = "Озвучення увімкнено.";
             } else {
